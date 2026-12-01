@@ -1,0 +1,4321 @@
+/* ── Page wrapper ─────────────────────────────────────────────────────────── */
+
+.page {
+  padding: 1rem 0.875rem 3rem;
+}
+
+@media (min-width: 640px) {
+  .page { padding: 2rem 1.5rem 4rem; }
+}
+
+/* ── Back link ────────────────────────────────────────────────────────────── */
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  transition: color 0.15s;
+}
+
+.backLink:hover {
+  color: var(--foreground);
+}
+
+/* ── Page header ──────────────────────────────────────────────────────────── */
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  word-break: break-word;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .title { font-size: 1.25rem; }
+}
+
+@media (min-width: 1024px) {
+  .title { font-size: 1.375rem; }
+}
+
+.description {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ── Read-only preview (SopContentPreview) - smaller title, and real
+   spacing between title/description/steps since this isn't wrapped in the
+   live page's flex header (which gets its gap from .headerLeft). ────────── */
+
+.previewRoot .title {
+  font-size: 0.9375rem;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .previewRoot .title { font-size: 1.0625rem; }
+}
+
+@media (min-width: 1024px) {
+  .previewRoot .title { font-size: 1.125rem; }
+}
+
+.previewRoot .description {
+  margin-bottom: 1.5rem;
+}
+
+/* ── Stat strip ───────────────────────────────────────────────────────────── */
+
+.statStrip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  row-gap: 0.5rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.badgeTranscript,
+.badgeAudio,
+.badgeChat,
+.badgeMeeting {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border-color: var(--border);
+}
+
+.statDivider {
+  width: 1px;
+  height: 0.875rem;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.statItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+/* ── Header actions ───────────────────────────────────────────────────────── */
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* On mobile the actions row lives below the title (header already wraps) */
+@media (max-width: 639px) {
+  .headerActions {
+    width: 100%;
+    padding-top: 0;
+  }
+}
+
+/* Two variants of the same row: the full button row on tablet/desktop,
+   and a condensed "primary actions + More menu" row on mobile so the
+   header doesn't turn into a wall of buttons on a small screen. */
+.headerActionsDesktop {
+  display: none;
+}
+
+.headerActionsMobile {
+  display: flex;
+}
+
+@media (min-width: 640px) {
+  .headerActionsDesktop {
+    display: flex;
+  }
+
+  .headerActionsMobile {
+    display: none;
+  }
+}
+
+.moreBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.moreBtn:hover {
+  background: var(--muted);
+}
+
+/* ── Saved flash badge ────────────────────────────────────────────────────── */
+
+.savedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: hsl(142 60% 32%);
+  background: hsl(142 70% 95%);
+  border: 1px solid hsl(142 60% 80%);
+  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  animation: fadeInScale 0.2s ease, fadeOut 0.4s ease 2.4s forwards;
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ── Error banner ─────────────────────────────────────────────────────────── */
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: hsl(0 80% 97%);
+  border: 1px solid hsl(0 70% 85%);
+  color: hsl(0 60% 38%);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.errorDismiss {
+  display: flex;
+  align-items: center;
+  padding: 0.125rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+.errorDismiss:hover {
+  opacity: 1;
+}
+
+/* ── Translation preview banner ───────────────────────────────────────────── */
+
+.previewBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius);
+  background: hsl(221, 83%, 53%, 0.08);
+  border: 1px solid hsl(221, 83%, 53%, 0.25);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+}
+
+.previewBannerActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+/* ── Tab bar ──────────────────────────────────────────────────────────────── */
+
+.tabBar {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  gap: 0.375rem;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  border-radius: 4px 4px 0 0;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.tabBtn:hover {
+  color: var(--foreground);
+}
+
+.tabBtnActive {
+  color: var(--foreground);
+  border-bottom-color: var(--foreground);
+  font-weight: 600;
+}
+
+/* Marks a tab whose contents are locked on the current plan. */
+.tabLockIcon {
+  display: inline-flex;
+  opacity: 0.55;
+}
+
+/* A toolbar action the plan doesn't include: visibly locked before the click,
+   never a live-looking button that fails. */
+.shareBtnLocked {
+  border-style: dashed;
+  color: var(--muted-foreground);
+}
+
+.shareBtnLocked:hover {
+  border-style: solid;
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.menuItemLock {
+  display: inline-flex;
+  margin-left: auto;
+  opacity: 0.55;
+}
+
+/* ── Read Confirmation Bar ────────────────────────────────────────────────── */
+
+/* Default state: not yet acknowledged */
+.ackBarDefault {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.125rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.ackBarHint {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* Confirmed state: green chip */
+.ackBarConfirmed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.875rem;
+  background: hsl(142 70% 94%);
+  border: 1px solid hsl(142 55% 78%);
+  color: hsl(142 55% 28%);
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  align-self: flex-start;
+  animation: fadeInScale 0.2s ease;
+}
+
+.ackBarWhen {
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+/* Stale state: amber banner */
+.ackBarStale {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.125rem;
+  background: hsl(38 100% 96%);
+  border: 1px solid hsl(38 80% 78%);
+  color: hsl(32 80% 28%);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.ackBarStaleLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.5;
+}
+
+.ackBarStaleLeft svg {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+/* Mark-as-read button */
+.ackBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4375rem 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+.ackBtn:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.ackBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Stale variant, amber button */
+.ackBtnStale {
+  background: hsl(32 80% 36%);
+  color: #fff;
+}
+
+.ackBtnStale:hover:not(:disabled) {
+  background: hsl(32 80% 30%);
+  opacity: 1;
+}
+
+.ackError {
+  width: 100%;
+  font-size: 0.8125rem;
+  color: hsl(0 60% 45%);
+  margin: 0;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.ackSpinner {
+  animation: spin 0.8s linear infinite;
+}
+
+/* ── Card group wrapper ───────────────────────────────────────────────────── */
+
+.cardGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Primary card ─────────────────────────────────────────────────────────── */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* Flatten bottom corners when any sibling follows (printGroup or footer) */
+.card:has(+ .printGroup),
+.card:has(+ .cardFooter) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* printGroup also loses bottom radius when footer follows */
+.printGroup:has(+ .cardFooter) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* ── Roles + Notes panel (merges with card on screen) ────────────────────── */
+
+/* On screen: seamlessly extends the primary card */
+.printGroup {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  overflow: hidden;
+}
+
+/* ── Section ──────────────────────────────────────────────────────────────── */
+
+.section {
+  padding: 1rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 640px) {
+  .section { padding: 1.375rem 1.5rem; }
+}
+
+.section:last-child {
+  border-bottom: none;
+}
+
+.sectionLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin: 0 0 0.625rem;
+}
+
+.sectionText {
+  font-size: 0.9375rem;
+  color: var(--foreground);
+  line-height: 1.65;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.sectionEmpty {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ── Step list ────────────────────────────────────────────────────────────── */
+
+.stepList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.stepItem {
+  display: flex;
+  gap: 0.875rem;
+  align-items: flex-start;
+  padding: 0.75rem 0;
+}
+
+/* Track holds number circle + connector line */
+.stepTrack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 1.625rem;
+}
+
+.stepNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: inherit;
+  border: none;
+  padding: 0;
+  cursor: default;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.stepConnector {
+  width: 2px;
+  flex: 1;
+  min-height: 1.25rem;
+  background: var(--border);
+  margin: 0.2rem 0;
+}
+
+.stepBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.stepItem:last-child {
+  padding-bottom: 0;
+}
+
+.stepText {
+  font-size: 0.9375rem;
+  color: var(--foreground);
+  line-height: 1.55;
+  margin: 0 0 0.3rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding-top: 0.125rem;
+  padding-bottom: 0;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Step header row (read-mode collapsible title) ───────────────────────── */
+
+.stepHeaderRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  row-gap: 0.25rem;
+  width: 100%;
+  padding: 0.125rem 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+/* The title claims a readable minimum width. When the SLA badge would squeeze
+   it below that, the badge wraps to its own line instead of cramping both. */
+.stepTitle {
+  flex: 1 1 16rem;
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.stepEndBadge {
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-transform: none;
+}
+
+.stepChangeDot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  vertical-align: middle;
+  cursor: help;
+}
+
+.stepSlaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  max-width: 100%;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+}
+
+.stepSlaBadge svg {
+  flex-shrink: 0;
+}
+
+/* Chevron stays pinned to the end of the row whichever line it lands on. */
+.stepHeaderRow > svg {
+  order: 3;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+/* Zero-height flex line break. Desktop keeps the SLA badge on the title row;
+   on phones the badge drops under the title instead of squeezing it. */
+.stepHeaderBreak {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .stepHeaderBreak {
+    display: block;
+    order: 1;
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .stepSlaBadge {
+    order: 1;
+  }
+}
+
+.stepDetails {
+  padding-top: 0.5rem;
+}
+
+.stepTextBlock {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.125rem;
+  margin: 0 0 0.75rem;
+}
+
+.stepTextBlock p {
+  margin: 0 0 0.5rem;
+}
+
+.stepTextBlock p:last-child {
+  margin-bottom: 0;
+}
+
+.stepTextBlock h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 0 0 0.375rem;
+}
+
+.stepTextBlock h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+}
+
+.stepTextBlock ul,
+.stepTextBlock ol {
+  margin: 0 0 0.5rem;
+  padding-left: 1.25rem;
+}
+
+.stepTextBlock ul:last-child,
+.stepTextBlock ol:last-child {
+  margin-bottom: 0;
+}
+
+.stepTextBlock li {
+  margin-bottom: 0.2rem;
+}
+
+.stepTextBlock li:last-child {
+  margin-bottom: 0;
+}
+
+.stepTextBlock a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.125em;
+}
+
+/* Matches the editor: an external link announces that it leaves the app. */
+.stepTextBlock a::after {
+  content: "↗";
+  font-size: 0.8em;
+  margin-left: 0.15em;
+  opacity: 0.65;
+}
+
+.stepNumberChecked {
+  background: hsl(142 55% 38%);
+}
+
+.stepNumberButton {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.stepNumberButton:hover {
+  background: color-mix(in srgb, var(--primary) 80%, black);
+}
+
+/* ── Run-mode first-step hint ─────────────────────────────────────────────── */
+
+.runHint {
+  position: absolute;
+  left: calc(100% + 0.625rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.375rem 0.625rem;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  box-shadow: 0 4px 14px hsla(0 0% 0% / 0.18);
+  pointer-events: none;
+  z-index: 2;
+  animation: runHintPulse 1.6s ease-in-out infinite;
+}
+
+.runHintArrow {
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: var(--foreground);
+}
+
+@keyframes runHintPulse {
+  0%, 100% { transform: translateY(-50%); }
+  50%       { transform: translateY(-50%) translateX(3px); }
+}
+
+/* ── Inline field (input / textarea that looks like plain text) ───────────── */
+
+.inlineWrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+.inlineWrap .inlineField {
+  flex: 1;
+  min-width: 0;
+}
+
+.inlineEditIcon {
+  flex-shrink: 0;
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.inlineWrap:hover .inlineEditIcon {
+  opacity: 1;
+}
+
+.inlineWrap:focus-within .inlineEditIcon {
+  opacity: 0;
+}
+
+.inlineField {
+  font-family: inherit;
+  font-weight: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  outline: none;
+  padding: 0.375rem 0.25rem;
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  cursor: text;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.inlineField:hover {
+  background: hsl(222, 47%, 11%, 0.05);
+}
+
+.inlineField:focus {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.inlineFieldMultiline {
+  resize: none;
+  overflow: hidden;
+  line-height: inherit;
+}
+
+/* ── Role chips ───────────────────────────────────────────────────────────── */
+
+.rolesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.roleChip {
+  font-size: 0.8125rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.glossaryTerm {
+  font-style: normal;
+}
+
+.definitionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+}
+
+.definitionRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+}
+
+.definitionTerm {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.definitionText {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Card footer (copy + export + hint) ──────────────────────────────────── */
+
+/* Footer lives outside the card/printGroup as the last child of .cardGroup */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  flex-wrap: wrap;
+}
+
+@media (min-width: 640px) {
+  .cardFooter { padding: 0.875rem 1.5rem; }
+}
+
+.cardFooterActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.3125rem 0.625rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.copyBtn:hover {
+  color: var(--foreground);
+  border-color: var(--foreground);
+  background: var(--background);
+}
+
+.copyBtnCopied {
+  color: hsl(142 60% 32%);
+  border-color: hsl(142 60% 72%);
+  background: hsl(142 70% 95%);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spinIcon {
+  animation: spin 0.8s linear infinite;
+}
+
+.shortcutHint {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin: 0;
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .shortcutHint { display: block; }
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.6875rem;
+  font-family: inherit;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--foreground);
+  box-shadow: 0 1px 0 var(--border);
+  vertical-align: middle;
+}
+
+/* ── Delete dialog ────────────────────────────────────────────────────────── */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: hsla(0 0% 0% / 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+  animation: fadeIn 0.15s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.dialog {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  max-width: 26rem;
+  width: 100%;
+  box-shadow: 0 24px 72px hsla(0 0% 0% / 0.18);
+  animation: slideUp 0.18s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0);   opacity: 1; }
+}
+
+.lightbox {
+  position: relative;
+  max-width: min(90vw, 64rem);
+  max-height: 90vh;
+  animation: slideUp 0.18s ease;
+}
+
+.lightboxImage {
+  display: block;
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: var(--radius);
+  box-shadow: 0 24px 72px hsla(0 0% 0% / 0.35);
+}
+
+.lightboxClose {
+  position: absolute;
+  top: -0.75rem;
+  right: -0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
+  box-shadow: 0 4px 12px hsla(0 0% 0% / 0.2);
+}
+
+.lightboxClose:hover {
+  color: var(--destructive);
+  border-color: var(--destructive);
+}
+
+.dialogIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: hsl(0 80% 97%);
+  color: hsl(0 65% 45%);
+  margin-bottom: 1rem;
+}
+
+.dialogTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin: 0 0 0.5rem;
+}
+
+.dialogBody {
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+
+.dialogWarning {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--foreground);
+  background: hsl(38, 92%, 50%, 0.1);
+  border-left: 3px solid hsl(38, 92%, 45%);
+  border-radius: calc(var(--radius) - 0.25rem);
+  padding: 0.5rem 0.75rem;
+  margin: 0 0 1.25rem;
+  text-align: left;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.625rem;
+}
+
+/* ── Share button (in header actions) ────────────────────────────────────── */
+
+.shareBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.shareBtn:hover {
+  background: var(--muted);
+}
+
+.shareBtnActive {
+  border-color: hsl(142 55% 65%);
+}
+
+.shareBtnDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: hsl(142 55% 40%);
+  margin-left: 0.125rem;
+}
+
+/* ── Share panel ──────────────────────────────────────────────────────────── */
+
+.shareOverlay {
+  position: fixed;
+  inset: 0;
+  background: hsla(0 0% 0% / 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+  animation: fadeIn 0.15s ease;
+}
+
+.sharePanel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  max-width: 28rem;
+  width: 100%;
+  box-shadow: 0 24px 72px hsla(0 0% 0% / 0.18);
+  animation: slideUp 0.18s ease;
+}
+
+.sharePanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.sharePanelTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.sharePanelClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  border-radius: 4px;
+  transition: color 0.15s;
+}
+
+.sharePanelClose:hover {
+  color: var(--foreground);
+}
+
+/* Upgrade prompt */
+
+.shareUpgrade {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0 0.25rem;
+}
+
+.shareUpgradeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  margin-bottom: 0.375rem;
+}
+
+.shareUpgradeTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.shareUpgradeBody {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+
+.shareUpgradeBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4375rem 1rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.shareUpgradeBtn:hover {
+  opacity: 0.85;
+}
+
+/* Generating state */
+
+.shareGenerating {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.5rem 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.shareSpinner {
+  animation: spin 0.75s linear infinite;
+  flex-shrink: 0;
+}
+
+/* Auto-copied banner */
+
+.shareAutoCopiedBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  background: hsl(142 70% 95%);
+  color: hsl(142 55% 30%);
+  border: 1px solid hsl(142 55% 80%);
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Embed snippet section (below share footer row) */
+
+.shareEmbedSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Footer row: live indicator + revoke */
+
+.shareFooterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.shareLiveIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: hsl(142 55% 32%);
+  font-weight: 500;
+}
+
+.shareLiveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: hsl(142 55% 40%);
+  box-shadow: 0 0 0 2px hsl(142 70% 85%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 2px hsl(142 70% 85%); }
+  50%       { box-shadow: 0 0 0 4px hsl(142 70% 88%); }
+}
+
+/* Open-in-new-tab button */
+
+.shareOpenBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.shareOpenBtn:hover {
+  color: var(--foreground);
+  border-color: var(--foreground);
+  background: var(--background);
+}
+
+/* Active/generate body */
+
+.shareBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.shareBodyLabel {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+.teamsCheckList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 14rem;
+  overflow-y: auto;
+}
+
+.teamsCheckRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.teamsCheckLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.shareLinkRow {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.shareLinkInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4375rem 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  cursor: text;
+}
+
+.shareLinkInput:focus {
+  border-color: var(--ring);
+}
+
+.assignInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0.4375rem 0.625rem;
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.assignInput:focus {
+  border-color: var(--ring);
+}
+
+.shareCopyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4375rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s;
+}
+
+.shareCopyBtn:hover {
+  opacity: 0.85;
+}
+
+.shareCopyBtnCopied {
+  background: hsl(142 55% 38%);
+}
+
+.shareRevokeBtn {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: hsl(0 65% 45%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: opacity 0.15s;
+}
+
+.shareRevokeBtn:hover {
+  opacity: 0.75;
+}
+
+.shareRevokeBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.shareErrorText {
+  font-size: 0.8125rem;
+  color: hsl(0 60% 45%);
+}
+
+/* ── Print / PDF export ───────────────────────────────────────────────────── */
+
+@media print {
+  /* Page layout, padding replaces @page margins (which are zeroed to kill browser headers) */
+  .page {
+    max-width: 100% !important;
+    padding: 1.5cm 1.5cm 1.5cm !important;
+    margin: 0 !important;
+  }
+
+  /* Hide interactive controls */
+  .backLink,
+  .headerActions,
+  .cardFooter,
+  .errorBanner,
+  .overlay {
+    display: none !important;
+  }
+
+  /* Title */
+  .title {
+    font-size: 1.375rem !important;
+    margin-bottom: 0.25rem !important;
+  }
+
+  .header {
+    margin-bottom: 1rem !important;
+  }
+
+  /* Stat strip: keep it but reduce spacing */
+  .statStrip {
+    gap: 0.25rem !important;
+  }
+
+  /* Primary card */
+  .card {
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    overflow: visible !important;
+  }
+
+  /* Roles + Notes: separate card, never split across pages */
+  .printGroup {
+    page-break-inside: avoid !important;
+    margin-top: 1.25rem !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    overflow: visible !important;
+  }
+
+  .section {
+    padding: 0.875rem 1rem !important;
+    border-bottom: 1px solid #ddd !important;
+  }
+
+  /* Keep individual steps together, don't break mid-step */
+  .stepItem {
+    page-break-inside: avoid;
+  }
+
+  /* Steps: keep the numbered track */
+  .stepNumber {
+    background: #1a1a2e !important;
+    color: #fff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .stepConnector {
+    background: #ccc !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Role chips */
+  .roleChip {
+    border: 1px solid #ccc !important;
+    background: #f5f5f5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Badges */
+  .badgeTranscript,
+  .badgeAudio,
+  .badgeChat,
+  .badgeMeeting {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* ── Edit-mode card header ─────────────────────────────────────────────────── */
+
+.editHeader {
+  background: hsl(222, 47%, 11%, 0.04);
+  border-bottom: 1px solid var(--border);
+}
+
+.editHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 1rem;
+}
+
+.editHeaderMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.editingTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  background: hsl(222, 47%, 50%, 0.12);
+  border: 1px solid hsl(222, 47%, 50%, 0.2);
+  color: var(--primary);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.editHeaderMetaItem {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.localSaveStatus {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-style: italic;
+}
+
+/* ── Draft header on small screens ────────────────────────────────────────
+   The meta row is a no-wrap flex with space-between, which on a phone gives
+   each of its four short labels a sliver of width and wraps them internally:
+   "14 / steps", "Saved to this / browser - just now". Four labels become five
+   lines of chrome above the thing the person actually came to read.
+
+   Fixed by letting the row wrap between items while forbidding it inside
+   them, and by dropping the save status onto its own line instead of having
+   it compete for width. It also loses the panel background here, so it reads
+   as a caption above the draft rather than a header band inside it. */
+@media (max-width: 640px) {
+  .editHeader {
+    background: transparent;
+  }
+
+  .editHeaderRow {
+    flex-wrap: wrap;
+    gap: 0.375rem 0.625rem;
+    padding: 0.625rem 0.875rem 0.5rem;
+  }
+
+  .editHeaderMeta {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* Wrap between labels, never through one. */
+  .editHeaderMeta > *,
+  .localSaveStatus {
+    white-space: nowrap;
+  }
+
+  /* Its own line. It is the least important thing in the row and the widest,
+     so it is the one that should stop fighting for space. */
+  .localSaveStatus {
+    flex-basis: 100%;
+  }
+}
+
+.recoveryBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0 1rem 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius);
+  background: hsl(38, 92%, 50%, 0.1);
+  border: 1px solid hsl(38, 92%, 50%, 0.28);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+}
+
+.recoveryBannerActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.editCopyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.625rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.editTitleWrap {
+  padding: 0.25rem 1rem 1rem;
+}
+
+.editTitleField {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.editDescriptionWrap {
+  padding: 0 1rem 0.875rem;
+}
+
+.editTriggerWrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0 1rem 0.875rem;
+}
+
+.editTriggerLabel {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+}
+
+.editTriggerField {
+  flex: 1;
+  font-size: 0.8125rem;
+  color: var(--foreground);
+}
+
+/* ── Step controls (kebab menu, collapse) ─────────────────────────────────── */
+
+.stepKebabBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  flex-shrink: 0;
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.stepKebabBtn:hover {
+  background: var(--muted);
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.stepCollapsedRow {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.stepCollapsedRow:hover {
+  border-color: var(--primary);
+  color: var(--foreground);
+}
+
+.stepCollapsedTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sectionLabelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.625rem;
+}
+
+.sectionLabelRow .sectionLabel {
+  margin-bottom: 0;
+}
+
+.collapseAllBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.collapseAllBtn:hover {
+  color: var(--primary);
+}
+
+.addStepRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.addStepTypeBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border-radius: 0.5rem;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.addStepTypeBtn:hover {
+  border-color: var(--primary);
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* ── Section label row (step count + flow/collapse toggles) ──────────────── */
+
+.sectionLabelActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ── Decision/end step number badges ──────────────────────────────────────── */
+
+.stepNumberDecision {
+  background: hsl(266, 60%, 45%);
+}
+
+.stepNumberEnd {
+  background: hsl(0, 60%, 48%);
+}
+
+/* Icon-for-number swap on hover. A decision or end badge shows its type
+   icon at rest, which leaves the step's number invisible even though
+   branch targets are written as "Step 7". Hover reveals the number in
+   place: no tooltip layer, no layout shift, and the badge colour keeps
+   signalling the type while the number is up. */
+/* The badge is 26px and the pointer sits right on top of the number it just
+   revealed, so the pointer is hidden while over it. The cursor returns the
+   moment it leaves, and nothing here is clickable, so nothing is lost. */
+.stepNumber:has(.stepBadgeOrder) {
+  cursor: none;
+}
+
+.stepBadgeIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.12s ease;
+}
+
+.stepBadgeOrder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.stepNumber:hover .stepBadgeIcon,
+.stepNumber:focus-visible .stepBadgeIcon {
+  opacity: 0;
+}
+
+.stepNumber:hover .stepBadgeOrder,
+.stepNumber:focus-visible .stepBadgeOrder {
+  opacity: 1;
+}
+
+/* The "Preview flow" panel draws its own, larger badges from a separate
+   class, and hides the number the same way, so it gets the same swap. */
+.flowNodeCircle:has(.stepBadgeOrder) {
+  cursor: none;
+  position: relative;
+}
+
+.flowNodeCircle:hover .stepBadgeIcon {
+  opacity: 0;
+}
+
+.flowNodeCircle:hover .stepBadgeOrder {
+  opacity: 1;
+}
+
+/* Touch devices never fire hover, so show the number outright there and
+   let colour alone carry the decision/end distinction. */
+@media (hover: none) {
+  .stepBadgeIcon {
+    opacity: 0;
+  }
+
+  .stepBadgeOrder {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepBadgeIcon,
+  .stepBadgeOrder {
+    transition: none;
+  }
+}
+
+/* ── Decision step "Answers" editor ───────────────────────────────────────── */
+
+.answersSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: hsl(266, 60%, 45%, 0.05);
+}
+
+.answersLabel {
+  margin: 0 0 0.125rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.answerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.answerLabelInput {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.15rem);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.5rem;
+  font-family: inherit;
+}
+
+.answerLabelInput:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.answerArrow {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  flex-shrink: 0;
+}
+
+.answerTargetSelect {
+  flex: 1.4;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.15rem);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.5rem;
+  font-family: inherit;
+}
+
+.answerTargetSelect:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.answerRemoveBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.15rem);
+  background: var(--background);
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.answerRemoveBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Follows the branch: scrolls to the step this answer names and flashes it. */
+.answerJumpBtn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.15rem);
+  background: var(--background);
+  color: hsl(266, 60%, 45%);
+  cursor: pointer;
+}
+
+.answerJumpBtn:hover {
+  background: hsl(266, 60%, 45%, 0.08);
+  border-color: hsl(266, 60%, 45%, 0.4);
+}
+
+.addAnswerBtn {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(266, 60%, 45%);
+  background: none;
+  border: none;
+  padding: 0.125rem 0;
+  cursor: pointer;
+}
+
+.addAnswerBtn:hover {
+  text-decoration: underline;
+}
+
+/* ── Definitions editor ────────────────────────────────────────────────────── */
+
+.definitionsEmptyHint {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  margin: 0 0 0.5rem;
+  text-align: left;
+}
+
+.definitionsEditList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.definitionEditRow {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.definitionTermInput {
+  flex: 0 0 auto;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.25rem 0.125rem;
+}
+
+.definitionTermInput:focus {
+  outline: none;
+  border-bottom-color: var(--primary);
+}
+
+.definitionColon {
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  flex-shrink: 0;
+  margin-left: -0.25rem;
+}
+
+.definitionTextInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  padding: 0.25rem 0.125rem;
+  font-family: inherit;
+}
+
+.definitionTextInput:focus {
+  outline: none;
+  border-bottom-color: var(--primary);
+}
+
+.addDefinitionBtn {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: hsl(266, 60%, 45%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.addDefinitionBtn:hover {
+  text-decoration: underline;
+}
+
+/* ── Live flow preview ─────────────────────────────────────────────────────── */
+
+.flowchartPanel {
+  margin-bottom: 0.875rem;
+  padding: 1rem 0.875rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.flowchart {
+  display: flex;
+  flex-direction: column;
+}
+
+.flowNode {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+/* Track holds the numbered/typed circle + the connector down to the next node */
+.flowTrack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+}
+
+.flowNodeCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 0 0 3px var(--muted);
+}
+
+.flowNodeCircleDecision {
+  background: hsl(266, 60%, 45%);
+}
+
+.flowNodeCircleEnd {
+  background: hsl(0, 60%, 48%);
+}
+
+.flowConnector {
+  width: 2px;
+  flex: 1;
+  min-height: 1.25rem;
+  margin: 0.2rem 0;
+  background: var(--border);
+}
+
+.flowNodeContent {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 1.125rem;
+}
+
+.flowNodeContentLast {
+  padding-bottom: 0.125rem;
+}
+
+.flowNodeBox {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 0.5rem 0.8125rem;
+  border-radius: calc(var(--radius) - 0.1rem);
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px hsl(222, 47%, 11%, 0.05);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground);
+  min-height: 1.75rem;
+}
+
+.flowNodeDecision {
+  border-color: hsl(266, 60%, 45%, 0.4);
+  background: hsl(266, 60%, 45%, 0.06);
+}
+
+.flowNodeEnd {
+  border-radius: 9999px;
+  border-color: hsl(0, 60%, 48%, 0.4);
+  background: hsl(0, 60%, 48%, 0.06);
+}
+
+.flowNodeTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flowBranchList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  padding-left: 0.875rem;
+  border-left: 2px solid hsl(266, 60%, 45%, 0.25);
+}
+
+.flowBranchRow {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  flex-wrap: wrap;
+}
+
+.flowBranchIcon {
+  flex-shrink: 0;
+  color: hsl(266, 60%, 45%);
+}
+
+.flowBranchLabel {
+  font-weight: 600;
+  color: var(--foreground);
+  flex-shrink: 0;
+}
+
+.flowBranchTargetPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.125rem 0.5rem 0.125rem 0.3rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* Same pill, made clickable: it jumps to the step it names. Font settings
+   are restated because a <button> does not inherit them. */
+.flowBranchTargetJump {
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.flowBranchTargetJump:hover {
+  background: hsl(266, 60%, 45%, 0.1);
+  border-color: hsl(266, 60%, 45%, 0.4);
+}
+
+.flowBranchTargetJump:focus-visible {
+  outline: 2px solid hsl(266, 60%, 45%);
+  outline-offset: 1px;
+}
+
+.flowBranchTargetNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.flowBranchWarning {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  background: hsl(38, 92%, 50%, 0.12);
+  color: hsl(38, 92%, 40%);
+  font-weight: 500;
+  font-size: 0.6875rem;
+}
+
+.flowBranchEmpty {
+  margin: 0.375rem 0 0;
+  padding-left: 0.875rem;
+  border-left: 2px solid hsl(266, 60%, 45%, 0.25);
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+/* ── Empty steps prompt ───────────────────────────────────────────────────── */
+
+.emptyStepsPrompt {
+  padding: 1.25rem 1rem;
+  margin-bottom: 0.875rem;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.emptyStepsTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0 0 0.25rem;
+}
+
+.emptyStepsHint {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+/* ── Role chip (editing) ───────────────────────────────────────────────────── */
+
+.roleChipEditing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.roleChipRemoveBtn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-left: 0.25rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+
+.roleAddPillBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  border: 1px dashed var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  font-size: 0.8125rem;
+}
+
+.roleAddInput {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  width: 10rem;
+}
+
+/* ── Edit footer ──────────────────────────────────────────────────────────── */
+
+.editFooterRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+/* Save failure, rendered inside the footer directly above the button row so it
+   shares the visitor's field of view with the control that failed. Full width
+   because .cardFooter wraps: without it this sits beside the buttons on a wide
+   viewport and reads as a caption rather than an error. */
+.editFooterError {
+  width: 100%;
+  margin-bottom: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: hsl(0, 70%, 35%);
+  background: var(--destructive-subtle);
+  border: 1px solid hsl(0, 70%, 85%);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.stepItemEditing {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+/* Landing flash for a step arrived at from a branch's jump button. A smooth
+   scroll centres the row but says nothing about which row was the target, so
+   the step tints for a moment and fades back out on its own. Colour only, no
+   size or position change, so nothing around it moves. */
+.stepItemFlash {
+  animation: stepFlash 1.4s ease-out;
+  border-radius: var(--radius);
+}
+
+@keyframes stepFlash {
+  0% {
+    background: hsl(266, 60%, 45%, 0.16);
+    box-shadow: inset 0 0 0 1px hsl(266, 60%, 45%, 0.35);
+  }
+  60% {
+    background: hsl(266, 60%, 45%, 0.12);
+    box-shadow: inset 0 0 0 1px hsl(266, 60%, 45%, 0.25);
+  }
+  100% {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+
+/* Reduced motion keeps the cue but drops the fade: a single held tint that
+   ends when the class is removed. */
+@media (prefers-reduced-motion: reduce) {
+  .stepItemFlash {
+    animation: none;
+    background: hsl(266, 60%, 45%, 0.12);
+  }
+}
+
+.stepBodyEditing {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stepTitleInput {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+.stepTitleInput:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.stepTitleInput::placeholder {
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+
+.stepSlaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.stepSlaIcon {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.stepSlaInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-family: inherit;
+  padding: 0.125rem 0;
+}
+
+.stepSlaInput:focus {
+  outline: none;
+  color: var(--foreground);
+}
+
+/* Sits in the slot the SLA row occupies on every other step type, so an end
+   step doesn't leave a gap where the timing line would be. Same size and
+   colour as that row: it is a label on the step, not a field. */
+.stepEndNote {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.stepSlaInput::placeholder {
+  color: var(--muted-foreground);
+}
+
+.addDetailsBtn {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  background: none;
+  border: none;
+  padding: 0.125rem 0;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.addDetailsBtn:hover {
+  color: var(--primary);
+}
+
+/* ── Step media (screen recording screenshots, document-extracted media) ───── */
+
+.stepScreenshotWrap {
+  position: relative;
+  display: inline-block;
+  max-width: 26rem;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 0.625rem;
+  background: var(--muted);
+}
+
+button.stepScreenshotWrap {
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+button.stepScreenshotWrap:hover {
+  border-color: var(--foreground);
+}
+
+.stepScreenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stepScreenshotRemoveBtn {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.375rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.15rem);
+  background: var(--background);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.stepScreenshotRemoveBtn:hover {
+  opacity: 1;
+  color: var(--destructive);
+  border-color: var(--destructive);
+}
+
+/* ── Unattached document attachments ─────────────────────────────────────── */
+
+/* Shown above the grid when image extraction stopped at a limit, so a short
+   attachment list is explained rather than looking like the whole document.
+   Borrows the amber left-rule the share panel already uses for "heads up",
+   rather than introducing a second notice style. */
+.attachmentsNotice {
+  margin: 0.625rem 0 0;
+  padding: 0.625rem 0.75rem;
+  border-left: 3px solid hsl(38, 92%, 45%);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: hsl(38, 92%, 50%, 0.1);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.attachmentsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.625rem;
+}
+
+.attachmentCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem;
+  background: var(--card);
+}
+
+.attachmentThumbWrap {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.15rem);
+  overflow: hidden;
+  background: var(--muted);
+  aspect-ratio: 4 / 3;
+}
+
+button.attachmentThumbWrap {
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+button.attachmentThumbWrap:hover {
+  border-color: var(--foreground);
+}
+
+.attachmentThumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.attachmentActions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.attachmentAttachBtn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3125rem;
+  min-width: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.15rem);
+  background: var(--background);
+  padding: 0.3125rem 0.5rem;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachmentAttachBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.stepNarration {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+  line-height: 1.5;
+  margin: 0.375rem 0 0;
+}
+
+.stepNarrationLabel {
+  font-weight: 600;
+  font-style: normal;
+  text-transform: uppercase;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+}
+
+.stepSourceRef {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin: 0.25rem 0 0;
+}
+
+/* ── Staleness bar ────────────────────────────────────────────────────────── */
+
+.stalenessBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid hsl(38 92% 50% / 0.3);
+  background: hsl(38 100% 97%);
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.stalenessBarAging {
+  border-color: hsl(48 96% 53% / 0.35);
+  background: hsl(50 100% 97%);
+}
+
+.stalenessBarIcon {
+  color: hsl(32 80% 36%);
+  flex-shrink: 0;
+}
+
+.stalenessBarAgingIcon {
+  color: hsl(42 80% 36%);
+}
+
+.stalenessBarText {
+  flex: 1;
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  min-width: 0;
+}
+
+.stalenessBarText strong {
+  font-weight: 600;
+}
+
+.stalenessBarActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.markCurrentBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid hsl(32 80% 36% / 0.4);
+  background: transparent;
+  color: hsl(32 80% 30%);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+  font-family: inherit;
+}
+
+.markCurrentBtn:hover:not(:disabled) {
+  background: hsl(32 80% 36% / 0.08);
+}
+
+.markCurrentBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Refresh panel ────────────────────────────────────────────────────────── */
+
+.refreshOverlay {
+  position: fixed;
+  inset: 0;
+  background: hsla(0 0% 0% / 0.5);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 60;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
+  animation: fadeIn 0.15s ease;
+}
+
+.refreshPanel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 44rem;
+  box-shadow: 0 8px 40px hsla(0 0% 0% / 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: auto;
+}
+
+.refreshPanelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.refreshPanelTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.refreshPanelClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  transition: background 0.12s ease;
+}
+
+.refreshPanelClose:hover {
+  background: var(--muted);
+}
+
+.refreshPanelBody {
+  padding: 0.875rem;
+}
+
+@media (min-width: 640px) {
+  .refreshPanelBody {
+    padding: 1.25rem;
+  }
+}
+
+.refreshPanelDesc {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-bottom: 1.25rem;
+}
+
+/* Diff view shown once a new draft is ready */
+/* ── Diff view ────────────────────────────────────────────────────────────── */
+
+.refreshPanelWide {
+  max-width: 60rem;
+}
+
+.refreshDiffSummary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+}
+
+.refreshDiffSummaryCount {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.refreshDiffSummaryNone {
+  color: var(--muted-foreground);
+}
+
+.refreshDiffBadge {
+  padding: 0.125rem 0.5rem;
+  border-radius: 99px;
+  background: hsl(38 92% 50% / 0.15);
+  color: hsl(38 80% 35%);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.refreshDiffView {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 1rem;
+  font-size: 0.8125rem;
+}
+
+.refreshDiffColHeaders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.refreshDiffColHeader {
+  padding: 0.5rem 0.875rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.refreshDiffColHeaderNew {
+  border-left: 1px solid var(--border);
+  color: hsl(142 55% 35%);
+}
+
+.refreshDiffSection {
+  border-bottom: 1px solid var(--border);
+}
+
+.refreshDiffSection:last-child {
+  border-bottom: none;
+}
+
+.refreshDiffSectionTitle {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--muted) 40%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+.refreshDiffRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.refreshDiffRowModified {
+  background: hsl(38 92% 50% / 0.07);
+}
+
+.refreshDiffRowAdded {
+  background: hsl(142 55% 50% / 0.07);
+}
+
+.refreshDiffRowRemoved {
+  background: hsl(0 65% 50% / 0.07);
+}
+
+.refreshDiffCell {
+  padding: 0.625rem 0.875rem;
+  color: var(--foreground);
+  line-height: 1.5;
+  display: flex;
+  gap: 0.375rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  min-height: 2.5rem;
+  border-right: 1px solid var(--border);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.refreshDiffCell:last-child {
+  border-right: none;
+}
+
+@media (max-width: 640px) {
+  .refreshDiffColHeaders,
+  .refreshDiffRow {
+    grid-template-columns: 1fr;
+  }
+
+  .refreshDiffColHeaderNew {
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+
+  .refreshDiffCell {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .refreshDiffCell:last-child {
+    border-bottom: none;
+  }
+}
+
+.refreshDiffCellAbsent {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    color-mix(in srgb, var(--border) 60%, transparent) 4px,
+    color-mix(in srgb, var(--border) 60%, transparent) 5px
+  );
+}
+
+.refreshDiffStepNum {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  min-width: 1.25rem;
+}
+
+.refreshDiffStepRole {
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.0625rem 0.4rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+  align-self: center;
+  white-space: nowrap;
+}
+
+.refreshDiffEmpty {
+  color: var(--muted-foreground);
+  font-style: italic;
+  font-size: 0.75rem;
+}
+
+.refreshDiffActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.refreshBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 1rem;
+  height: 2.25rem;
+  border-radius: var(--radius);
+  border: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s ease, opacity 0.12s ease;
+}
+
+.refreshBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.refreshBtnPrimary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.refreshBtnPrimary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.refreshBtnOutline {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+
+.refreshBtnOutline:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+/* ── Refresh source type grid ─────────────────────────────────────────────── */
+
+.refreshSourceGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.875rem;
+}
+
+@media (max-width: 560px) {
+  .refreshSourceGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.refreshSourceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1875rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.refreshSourceCard:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 4%, transparent);
+}
+
+.refreshSourceCard:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.refreshSourceCardActive {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 8%, transparent);
+}
+
+.refreshSourceIcon {
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  margin-bottom: 0.125rem;
+}
+
+.refreshSourceLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.2;
+}
+
+.refreshSourceHint {
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  line-height: 1.3;
+}
+
+/* ── Refresh file upload area ─────────────────────────────────────────────── */
+
+.refreshFileArea {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.refreshFileBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.3125rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.refreshFileBtn:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 4%, transparent);
+}
+
+.refreshFileBtnDisabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.refreshFileChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.5rem 0.25rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  max-width: 220px;
+}
+
+.refreshFileChipName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.refreshFileChipRemove {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.refreshFileChipRemove:hover {
+  color: var(--foreground);
+}
+
+.refreshFileError {
+  font-size: 0.8125rem;
+  color: hsl(0 60% 45%);
+  margin: 0;
+  width: 100%;
+}
+
+/* ── Refresh textarea ─────────────────────────────────────────────────────── */
+
+.refreshTextarea {
+  width: 100%;
+  min-height: 9rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-family: inherit;
+  resize: vertical;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.12s;
+}
+
+.refreshTextarea:focus {
+  border-color: var(--primary);
+}
+
+.refreshTextarea:disabled {
+  opacity: 0.6;
+}
+
+.refreshHeaderBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.75rem;
+  height: 2.125rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.12s ease;
+}
+
+.refreshHeaderBtn:hover {
+  background: var(--muted);
+}
+
+/* ── Rich-text editor (manual writing + shared draft finishing layer) ─────── */
+/*
+   Kept generic/reusable rather than manual-writing-specific: this toolbar
+   and callout treatment is the shared visual system other inputs' step
+   review screens should match (e.g. screen recording), not a one-off.
+*/
+
+.richTextWrap {
+  position: relative;
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  margin-bottom: 0.75rem;
+}
+
+.richTextWrap:focus-within {
+  border-color: var(--primary);
+}
+
+.richToolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.125rem;
+  padding: 0.3125rem 0.375rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--muted);
+  /* The wrapper can no longer clip (it hosts the absolutely positioned link
+     popover), so the toolbar rounds its own top corners. */
+  border-radius: calc(var(--radius) - 0.1rem) calc(var(--radius) - 0.1rem) 0 0;
+}
+
+.richToolBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border: none;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.richToolBtn:hover {
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.richToolBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.richToolBtnActive {
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+
+.richToolDivider {
+  width: 1px;
+  height: 1rem;
+  background: var(--border);
+  margin: 0 0.25rem;
+  flex-shrink: 0;
+}
+
+.richToolStatus {
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  margin-left: 0.25rem;
+  white-space: nowrap;
+}
+
+.richToolStatusError {
+  color: #dc2626;
+}
+
+.richFileInput {
+  display: none;
+}
+
+.richEditable {
+  min-height: 2.25rem;
+  padding: 0.5rem 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--foreground);
+  outline: none;
+  word-break: break-word;
+}
+
+.richEditable:empty::before {
+  content: attr(data-placeholder);
+  color: var(--muted-foreground);
+}
+
+.richEditable p {
+  margin: 0 0 0.5rem;
+}
+
+.richEditable p:last-child {
+  margin-bottom: 0;
+}
+
+.richEditable h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.375rem;
+}
+
+.richEditable h3 {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0.3rem;
+}
+
+.richEditable ul,
+.richEditable ol {
+  margin: 0 0 0.5rem;
+  padding-left: 1.25rem;
+}
+
+/* External links (the only kind the link button makes) carry a small arrow so
+   they read as "leaves the app" at a glance, and stay visually distinct from
+   any in-app SOP link marker. Anchors are matched by tag, not by a CSS-module
+   class, because the class hash is not stable across builds while the saved
+   HTML in the database is. */
+.richEditable a,
+.richEditable a:visited {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.125em;
+  cursor: pointer;
+}
+
+.richEditable a::after {
+  content: "↗";
+  font-size: 0.8em;
+  margin-left: 0.15em;
+  opacity: 0.65;
+}
+
+.richEditable a:hover {
+  background: hsl(222, 47%, 11%, 0.05);
+  border-radius: 0.2rem;
+}
+
+/* A link to another SOP reads as a chip, never as a web link: no underline,
+   no "leaves the app" arrow, and a document mark instead. Matched on the
+   data attribute, which is what the editor, sanitizer, and renderers all
+   agree on (a hashed CSS-module class would not survive a rebuild). */
+.richEditable a[data-sop-link],
+.stepTextBlock a[data-sop-link] {
+  display: inline;
+  padding: 0.05rem 0.3rem 0.05rem 0.25rem;
+  border-radius: 0.3rem;
+  background: hsl(222, 47%, 11%, 0.06);
+  color: var(--primary);
+  text-decoration: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.richEditable a[data-sop-link]::after,
+.stepTextBlock a[data-sop-link]::after {
+  content: none;
+}
+
+.richEditable a[data-sop-link]::before,
+.stepTextBlock a[data-sop-link]::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.85em;
+  margin-right: 0.25em;
+  vertical-align: -0.08em;
+  background-color: currentColor;
+  /* Document outline, inlined so the chip needs no image request. */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 17'%3E%3Cpath fill='black' d='M2 0h6l4 4v13H2zM8 1.5V4.5h3z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 17'%3E%3Cpath fill='black' d='M2 0h6l4 4v13H2zM8 1.5V4.5h3z'/%3E%3C/svg%3E");
+  mask-size: contain;
+  -webkit-mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.richEditable a[data-sop-link]:hover,
+.stepTextBlock a[data-sop-link]:hover {
+  background: hsl(222, 47%, 11%, 0.1);
+}
+
+/* A SOP the reader cannot open (another team's, or one that was deleted).
+   Rendered as inert text rather than a link that would 404 or bounce them
+   to a sign-in page. */
+.stepTextBlock [data-sop-link-blocked],
+.richEditable [data-sop-link-blocked] {
+  color: var(--muted-foreground);
+  border-bottom: 1px dashed var(--border);
+  cursor: help;
+}
+
+.richImage {
+  max-width: 100%;
+  border-radius: calc(var(--radius) - 0.25rem);
+  margin: 0.375rem 0;
+  display: block;
+}
+
+.richVideo {
+  max-width: 100%;
+  border-radius: calc(var(--radius) - 0.25rem);
+  margin: 0.375rem 0;
+  display: block;
+  background: #000;
+}
+
+.richTable {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+}
+
+.richTable td,
+.richTable th {
+  border: 1px solid var(--border);
+  padding: 0.375rem 0.625rem;
+  min-width: 3rem;
+}
+
+/* ── Link popover (insert / edit an external link) ────────────────────────── */
+
+.linkPopover {
+  position: absolute;
+  z-index: 30;
+  width: 18.5rem;
+  max-width: calc(100% - 1rem);
+  /* Padding is inside the stated width: without this the inputs and the
+     button row run past the card edge. */
+  box-sizing: border-box;
+  padding: 0.625rem 0.6875rem 0.5625rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card, var(--background));
+  box-shadow: 0 8px 24px hsl(222, 47%, 11%, 0.13);
+}
+
+.linkPopoverLabel {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  margin-bottom: 0.25rem;
+}
+
+.linkPopoverInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.375rem 0.5rem;
+  margin-bottom: 0.5rem;
+  border: 1.5px solid var(--border);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--background);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  outline: none;
+}
+
+.linkPopoverInput:focus {
+  border-color: var(--primary);
+}
+
+.linkPopoverHint {
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  margin: 0 0 0.5rem;
+}
+
+.linkPopoverError {
+  font-size: 0.6875rem;
+  color: #dc2626;
+  margin: 0 0 0.5rem;
+}
+
+.linkPopoverActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.linkPopoverManageRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.linkPopoverGhostBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.25rem 0.4rem;
+  border: none;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.linkPopoverGhostBtn:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.linkPopoverPrimaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.6rem;
+  border: none;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary-foreground);
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+
+.linkPopoverPrimaryBtn:hover {
+  opacity: 0.9;
+}
+
+/* ── Guest task status ────────────────────────────────────────────────────── */
+
+.taskDoneBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: hsl(142, 55%, 38%, 0.12);
+  color: hsl(142, 55%, 28%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.taskPendingBadge {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+/* ── SOP access requests ──────────────────────────────────────────────────── */
+
+.accessRequestList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.accessRequestRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--muted);
+}
+
+.accessRequestName {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accessRequestApprove,
+.accessRequestDeny {
+  padding: 0.25rem 0.6rem;
+  border-radius: calc(var(--radius) - 0.25rem);
+  border: 1px solid var(--border);
+  background: var(--background);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accessRequestApprove {
+  color: var(--primary);
+}
+
+.accessRequestDeny {
+  color: var(--muted-foreground);
+}
+
+.accessRequestApprove:disabled,
+.accessRequestDeny:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* A blocked link the reader can ask for is clickable, so it says so. */
+.stepTextBlock [data-sop-request] {
+  cursor: pointer;
+}
+
+.stepTextBlock [data-sop-request]:hover {
+  color: var(--foreground);
+  border-bottom-style: solid;
+}
+
+/* ── Share panel: linked-SOP warning ──────────────────────────────────────── */
+
+.shareLinkWarning {
+  margin-top: 1rem;
+  padding: 0.625rem 0.75rem;
+  border-left: 3px solid hsl(38, 92%, 45%);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: hsl(38, 92%, 50%, 0.1);
+}
+
+.shareLinkWarningText {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--foreground);
+  margin: 0 0 0.5rem;
+}
+
+.shareLinkWarningBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--background);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.shareLinkWarningBtn:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.shareLinkWarningBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ── Backlinks ("Linked from") ────────────────────────────────────────────── */
+
+.backlinkList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.backlinkChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: hsl(222, 47%, 11%, 0.06);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.backlinkChip:hover {
+  background: hsl(222, 47%, 11%, 0.1);
+}
+
+/* ── SOP link picker ──────────────────────────────────────────────────────── */
+
+.sopPickerCurrent {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sopPickerCurrentTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sopPickerSearchRow {
+  position: relative;
+}
+
+.sopPickerSearchIcon {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.sopPickerInput {
+  padding-left: 1.65rem;
+}
+
+.sopPickerList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.sopPickerStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.375rem 0.25rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.sopPickerSpinner {
+  animation: sopPickerSpin 0.9s linear infinite;
+}
+
+@keyframes sopPickerSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sopPickerOption {
+  display: block;
+  width: 100%;
+  padding: 0.375rem 0.4rem;
+  border: none;
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: transparent;
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sopPickerOptionActive {
+  background: var(--muted);
+}
+
+.richCallout {
+  border: 1.5px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: calc(var(--radius) - 0.15rem);
+  background: var(--muted);
+  padding: 0.5rem 0.75rem;
+  margin: 0.5rem 0;
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+
+/* ── Organize (folder + tags) ─────────────────────────────────────────── */
+
+.metaChipRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.625rem;
+}
+
+.folderChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.175rem 0.575rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.175rem 0.575rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: hsl(222, 47%, 11%, 0.06);
+}
+
+.tagChipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.tagChipRemove:hover {
+  opacity: 1;
+}
+
+.organizeSectionLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+  margin: 1rem 0 0.5rem;
+}
+
+.organizeSectionLabel:first-child {
+  margin-top: 0;
+}
+
+.folderSelect {
+  width: 100%;
+  height: 2.25rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.tagAddRow {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.tagAddInputWrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.tagAddInput {
+  width: 100%;
+  height: 2.25rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  outline: none;
+}
+
+.tagAddInput:focus {
+  border-color: var(--primary);
+}
+
+.tagSuggestionList {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: 0;
+  max-height: 12rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 12px 32px hsl(222, 47%, 11%, 0.18);
+}
+
+.tagSuggestionOption {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.375rem 0.5rem;
+  border: none;
+  border-radius: calc(var(--radius) - 0.125rem);
+  background: none;
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.tagSuggestionOption svg {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.tagSuggestionOption:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.tagSuggestionOption:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.emptyMetaHint {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+/* ── Walkthrough (run mode) ───────────────────────────────────────────────
+   Run mode reuses read mode's step list wholesale; only the few things read
+   mode has no equivalent for live here. */
+
+/* The answer given on a decision step, under its title. */
+.walkAnswer {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.walkAnswer strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* A branch row on the step you're on: read mode's row, made clickable. */
+.walkChoice {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 0.375rem 0.5rem;
+  margin-left: -0.5rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.walkChoice:hover {
+  background: hsl(266, 60%, 45%, 0.08);
+  border-color: hsl(266, 60%, 45%, 0.35);
+}
+
+.walkChoice:focus-visible {
+  outline: 2px solid hsl(266, 60%, 45%);
+  outline-offset: 1px;
+}
+
+.walkChoiceHint {
+  font-size: 0.6875rem;
+}
+
+.walkActions {
+  margin-top: 0.625rem;
+}
+
+.walkFooter {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+.walkFooterText {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-right: auto;
+}
+
+.walkFooterDone {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: hsl(142 55% 28%);
+}
+
+/* ── Run mode ─────────────────────────────────────────────────────────────
+   Run mode is its own mode, but not its own window: it stays inside the
+   dashboard, sidebar and all, at the same width the SOP reads at. What
+   changes is what's on the page - the step being worked on, and the way
+   out. */
+
+.runBar {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.625rem 0;
+  margin-bottom: 1rem;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+
+.runBarSpacer {
+  flex: 1;
+}
+
+.runExitBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.runExitBtn:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.runCount {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+/* ── Run mode chrome & motion ─────────────────────────────────────────────
+   The run screen borrows the page's own cards, labels and glossary styling,
+   so running a SOP looks like reading it. What it adds is movement: steps
+   arrive rather than appear, and checking one off is worth a beat. Every
+   animation here is switched off under prefers-reduced-motion at the bottom
+   of this block. */
+
+@keyframes walkStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes walkFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes walkPop {
+  0%   { opacity: 0; transform: scale(0.5); }
+  65%  { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes walkTopbarIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.runBar {
+  animation: walkTopbarIn 0.26s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.runInner {
+  animation: walkStepIn 0.32s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.runHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+}
+
+/* Each step arrives as it is reached. */
+.walkStepEnter {
+  animation: walkStepIn 0.28s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.walkCheckPop {
+  display: inline-flex;
+  animation: walkPop 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.walkAnswer {
+  animation: walkFade 0.24s ease-out both;
+}
+
+.walkChoice {
+  animation: walkStepIn 0.24s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.walkChoice:nth-child(2) { animation-delay: 0.05s; }
+.walkChoice:nth-child(3) { animation-delay: 0.1s; }
+.walkChoice:nth-child(4) { animation-delay: 0.15s; }
+
+.walkChoice:active {
+  transform: translateY(1px);
+}
+
+.walkFooter {
+  animation: walkFade 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .runBar,
+  .runInner,
+  .walkStepEnter,
+  .walkCheckPop,
+  .walkAnswer,
+  .walkChoice,
+  .walkFooter {
+    animation: none;
+  }
+
+  .walkChoice:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,78 @@
+.diffSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.columnHeaders {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.columnHeaderLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+}
+
+.noChanges {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.compareCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.compareCol {
+  min-width: 0;
+  padding-top: 1.25rem;
+}
+
+.compareCol:first-child {
+  padding-right: 1rem;
+  border-right: 1px solid var(--border);
+}
+
+/* Change dot - a small colored indicator next to whatever changed (title,
+   trigger, description, a role chip, a definition, a step), rather than a
+   full-block background tint. Shape comes from .stepChangeDot in
+   SopDetail.module.css; these just set the color. */
+
+.dotRemoved {
+  background: #b91c1c;
+}
+
+.dotAdded {
+  background: #15803d;
+}
+
+.dotChanged {
+  background: #b45309;
+}
+
+@media (max-width: 720px) {
+  .columnHeaders,
+  .compareCols {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .compareCol:first-child {
+    padding-right: 0;
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}

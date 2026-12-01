@@ -1,0 +1,236 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.fieldRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/**
+ * The "or" between Google and the email form.
+ *
+ * This class was referenced by both auth forms but never defined, so the word
+ * rendered as a bare left-aligned line of body text with no rule and no
+ * separation, reading as a stray label rather than a choice between two paths.
+ */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--border);
+}
+
+.error {
+  border-radius: var(--radius);
+  background-color: var(--destructive-subtle);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--destructive);
+}
+
+/* Recovery link inside an error, e.g. "sign in" on a duplicate email. */
+.errorLink {
+  font-weight: 500;
+  color: var(--destructive);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Password field: the input reserves room on the right for the toggle. */
+.passwordWrap {
+  position: relative;
+  display: flex;
+}
+.passwordWrap > input {
+  padding-right: 2.75rem;
+}
+
+.passwordToggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.passwordToggle:hover { color: var(--foreground); }
+.passwordToggle:focus-visible {
+  outline: 2px solid var(--ring, var(--foreground));
+  outline-offset: -2px;
+}
+
+/* Requirement hint that resolves as it is met, rather than only after failure. */
+.hintMet {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  opacity: 0.75;
+}
+
+/* Inline "did you mean" for a mistyped email domain. */
+.suggestion {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.suggestionButton {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Terms and privacy, under the submit button. */
+.legal {
+  text-align: center;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.legalLink {
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legalLink:hover { color: var(--foreground); }
+
+/* Confirm-your-email screen. */
+.successTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.successEmail {
+  font-weight: 600;
+  color: var(--foreground);
+  /* `anywhere`, not `break-all`: an address that fits should stay intact on
+     one line, and only a genuinely too-long one should break. `break-all`
+     chops every address at the container edge whether it needs it or not. */
+  overflow-wrap: anywhere;
+}
+
+.successActions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.successNote {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* Inline field-level problem, sized like .hint rather than the boxed .error
+   banner at the top of the form. A field hint that turns into a full alert box
+   shifts everything below it on the first mistyped character. */
+.hintError {
+  font-size: 0.75rem;
+  color: var(--destructive);
+}
+
+.footer {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.link {
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.link:hover { color: var(--muted-foreground); }
+
+.linkSmall {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.linkSmall:hover { color: var(--foreground); }
+
+.successBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  background-color: var(--muted);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.fullWidth { width: 100%; }
+
+/**
+ * Phone-sized viewports.
+ *
+ * Two fixes, both specific to touch and both cheap:
+ *
+ * 1. 16px inputs. Below 16px, iOS Safari zooms the page in when a field is
+ *    focused and does not zoom back out. On a signup form that means the layout
+ *    lurches on the very first tap and the rest of the form is then off-screen,
+ *    which is a genuine cause of abandonment rather than a cosmetic complaint.
+ * 2. 44px minimum control height, up from the app-wide 40px, which is the
+ *    smallest reliable touch target.
+ *
+ * Scoped to the auth forms rather than changed on the shared Input and Button,
+ * because those set the density for the whole dashboard and this is not the
+ * place to relitigate that.
+ */
+@media (max-width: 640px) {
+  .form input,
+  .form button {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+
+  /* The reveal toggle tracks the field it sits in. */
+  .passwordToggle {
+    width: 3rem;
+  }
+  .passwordWrap > input {
+    padding-right: 3rem;
+  }
+}

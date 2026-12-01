@@ -1,0 +1,486 @@
+/*
+ * Onboarding flow.
+ *
+ * Follows the dashboard's existing conventions rather than inventing a
+ * separate look for a page someone sees once: the same tokens, the same
+ * 1px borders on --card, the same var(--radius) scale, and the same
+ * opacity/colour hover treatment used by the SOP picker cards.
+ *
+ * Light mode only, matching the rest of the app.
+ */
+
+.page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0 4rem;
+}
+
+.shell {
+  width: 100%;
+  max-width: 44rem;
+  /* The shell grows for the draft editor, so the change reads as the same
+     card opening up rather than a different page appearing. */
+  transition: max-width 0.2s ease;
+}
+
+/* The draft editor is a two-column workspace, not a question card. At 44rem
+   its step list and detail panel fight for the same space and every step body
+   becomes a narrow column of wrapped text. */
+.shellWide {
+  max-width: 64rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell {
+    transition: none;
+  }
+}
+
+/* ── Claim banner ─────────────────────────────────────────────────────── */
+/* Same green as the dashboard's welcomeBanner, so "something good happened"
+   looks identical wherever it appears. */
+.claimBanner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: hsl(142, 60%, 94%);
+  border: 1px solid hsl(142, 50%, 80%);
+  border-radius: var(--radius);
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  color: hsl(142, 50%, 25%);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.claimIcon {
+  flex-shrink: 0;
+}
+
+.claimLink {
+  margin-left: auto;
+  font-weight: 600;
+  color: hsl(142, 50%, 25%);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+.claimLink:hover {
+  opacity: 0.75;
+}
+
+.claimLink:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+/* ── Progress ─────────────────────────────────────────────────────────── */
+/* Three dots, not a percentage bar: the two questions, then writing the SOP
+   itself. A short flow does not need a number, and a "33% complete" label
+   overstates the work left.
+
+   The third dot is honest rather than decorative: the input now runs on this
+   page, so it really is a step of this flow and not a destination the flow
+   hands off to. */
+.progress {
+  display: flex;
+  gap: 0.375rem;
+  margin-bottom: 1.25rem;
+  list-style: none;
+}
+
+.dot,
+.dotActive,
+.dotDone {
+  height: 0.25rem;
+  width: 2.5rem;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.dotActive {
+  background: var(--primary);
+}
+
+.dotDone {
+  background: hsl(222, 47%, 11%, 0.35);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────── */
+.card {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--card);
+  padding: 2rem 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.5rem 1.125rem;
+  }
+}
+
+.heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  line-height: 1.25;
+}
+
+/* The heading receives focus on step change so the new question is
+   announced. It must not draw a focus ring when moved there programmatically,
+   only when reached by keyboard. */
+.heading:focus {
+  outline: none;
+}
+
+.heading:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+.sub {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+  margin-top: 0.5rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+/* ── Step 1: roles ────────────────────────────────────────────────────── */
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.625rem;
+  margin-top: 1.75rem;
+}
+
+.roleBtn {
+  /* 44px minimum target. */
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.roleBtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--muted);
+}
+
+.roleBtn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.roleBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.roleBtnActive {
+  border-color: var(--primary);
+  background: var(--muted);
+}
+
+/* ── Step 2: suggestions ──────────────────────────────────────────────── */
+.suggestions {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.75rem;
+}
+
+.suggestion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 3.25rem;
+  padding: 0.875rem 2.75rem 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.suggestion:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--muted);
+}
+
+.suggestion:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.suggestion:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.suggestionActive {
+  border-color: var(--primary);
+  background: var(--muted);
+}
+
+.suggestionTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.4;
+}
+
+.suggestionTrigger {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+.suggestionCheck {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--primary);
+}
+
+/* ── Custom input ─────────────────────────────────────────────────────── */
+.customField {
+  margin-top: 1.25rem;
+}
+
+.customLabel {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.375rem;
+}
+
+/* A textarea that starts one line tall and grows with what is typed, sized in
+   JS on every change. It was a single-line input, so a process named in more
+   than a handful of words scrolled sideways under the caret and the beginning
+   of the sentence was no longer readable while finishing it. Enter still
+   submits, so the extra rows only ever come from length, never from someone
+   pressing return. */
+.customInput {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  /* 16px so iOS Safari does not zoom the viewport on focus. */
+  font-size: 1rem;
+  font-family: inherit;
+  line-height: 1.5;
+  /* Slate rather than --foreground, which is near enough to pure black that a
+     paragraph of it in a 16px field reads as harsh against the white card.
+     Still ~16:1 on --card, so nothing is lost on contrast. */
+  color: var(--primary);
+  /* The height is owned by the resize handler and has no ceiling: the field
+     keeps growing for as long as someone keeps typing, so the whole
+     description stays readable while it is being written. No grab handle and
+     no scrollbar, since the element is always exactly as tall as its content. */
+  resize: none;
+  overflow: hidden;
+}
+
+.customInput::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.8;
+}
+
+/* A soft ring drawn on the border itself, not a 2px black outline sitting a
+   pixel outside it. Focus is still unmistakable (the border darkens and picks
+   up a halo), which is what the indicator is for, but it no longer looks like
+   a validation error on a field someone merely clicked into.
+
+   `transition` is deliberately absent from the token change: the field is
+   focused on the first keystroke of a fast flow, and a fading ring reads as
+   lag. */
+.customInput:focus,
+.customInput:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px hsl(222, 47%, 11%, 0.1);
+}
+
+.customInput:disabled {
+  opacity: 0.55;
+}
+
+.error {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--destructive, hsl(0, 72%, 44%));
+  line-height: 1.5;
+}
+
+.actions {
+  margin-top: 1.5rem;
+}
+
+/* ── Alternate inputs ─────────────────────────────────────────────────── */
+/* Secondary by design. Each opens the real input on this page, but the
+   fastest path from a cold start is the prefilled description, so that keeps
+   the primary button. */
+.alt {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.altLabel {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.625rem;
+}
+
+.altRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.altBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.altBtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--muted);
+}
+
+.altBtn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.altBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Wraps rather than crushing "Skip, take me to my library" against "Back"
+     on a narrow phone. Both are real exits and neither should be squeezed to
+     the point of being hard to hit. */
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+/* The skip is a real, readable control, not a faint grey whisper. Hiding the
+   exit would make the flow feel like a trap, and someone who wants out and
+   cannot find the door leaves the product, not just the flow. */
+.skip,
+.back {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.25rem;
+  background: none;
+  border: none;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: color 0.15s ease;
+}
+
+/* Right-hand side on every screen, including step 1 where it is the only
+   child and space-between would otherwise park it on the left. An exit that
+   moves as you advance is an exit people stop looking for. */
+.skip {
+  margin-left: auto;
+}
+
+.skip:hover:not(:disabled),
+.back:hover:not(:disabled) {
+  color: var(--foreground);
+}
+
+.skip:focus-visible,
+.back:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.skip:disabled,
+.back:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.back {
+  margin-right: auto;
+}
+
+@media (max-width: 640px) {
+  /* Once the banner text wraps, `margin-left: auto` parks the link alone on
+     the right of its own line, reading as unrelated to the sentence above. */
+  .claimLink {
+    margin-left: 0;
+  }
+
+  /* Full-width tap target on the one control that starts the whole flow. */
+  .actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roleBtn,
+  .suggestion,
+  .altBtn,
+  .skip,
+  .back {
+    transition: none;
+  }
+}

@@ -1,0 +1,248 @@
+.wrapper {
+  width: 100%;
+}
+
+.header {
+  margin-bottom: 2.25rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  transition: color 0.15s;
+}
+
+.backLink:hover {
+  color: var(--foreground);
+}
+
+.backLink:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.heading {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.subheading {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+  margin-top: 0.5rem;
+  max-width: 42rem;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  /* Explicit column counts rather than auto-fit. With five cards, auto-fit
+     packs four or five onto a wide screen and squeezes every one of them, and
+     the count changes with the window width so the layout never settles.
+     Three across gives 3 + 2, which reads as a deliberate grid and leaves each
+     card wide enough for its description to breathe. */
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 700px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1080px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 640px) {
+  /* 1.75rem of padding on each side of a 390px phone leaves the card body
+     narrow enough that the two-line descriptions turn into four. */
+  .card {
+    padding: 1.25rem 1.125rem;
+  }
+}
+
+.card {
+  --accent-h: 222;
+  --accent-s: 47%;
+  --accent-l: 11%;
+  --accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+  --accent-soft: hsl(var(--accent-h), var(--accent-s), var(--accent-l), 0.1);
+
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--card);
+  padding: 1.75rem 1.5rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  position: relative;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 20px -4px var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-2px);
+  }
+
+  .card:active {
+    transform: translateY(0) scale(0.99);
+  }
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+  border-color: var(--accent);
+}
+
+.cardTopRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.cardEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.freeBadge {
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.1875rem 0.5rem;
+  white-space: nowrap;
+}
+
+.cardIconWrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: calc(var(--radius) * 1.1);
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.cardTitle {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+}
+
+.cardBody {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.cardMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.cardMetaRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4375rem;
+  font-size: 0.75rem;
+  color: var(--foreground);
+  line-height: 1.45;
+}
+
+.cardMetaRow svg {
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--accent);
+}
+
+.cardCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cardCta svg {
+  transition: transform 0.15s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .cardCta svg,
+  .card:focus-visible .cardCta svg {
+    transform: translateX(2px);
+  }
+}
+
+/* ── Gate page (reused) ──────────────────────────────────────────────────── */
+
+.gatePage {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 3rem;
+}
+
+.gateContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 36rem;
+}
+
+.gateTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+
+.gateBody {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}

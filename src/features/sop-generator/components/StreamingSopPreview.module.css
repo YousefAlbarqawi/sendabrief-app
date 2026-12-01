@@ -1,0 +1,100 @@
+/* Additions to the draft editor's own styles (SopDetail.module.css) for the
+   short window where the SOP is still being written. Everything structural
+   comes from there, so the preview and the finished editor are the same
+   layout - these rules only cover the streaming state itself. */
+
+.root {
+  /* Clears the sticky nav when the preview scrolls itself into view. */
+  scroll-margin-top: 5rem;
+  /* Nothing here is editable yet. The fields are already read-only and
+     untabbable; this stops the pointer offering a caret on them. */
+  pointer-events: none;
+}
+
+/* Every new step pushes the content below the list further down, and scroll
+   anchoring "helpfully" scrolls to keep that content still, which walks the
+   title off the top of the screen while the visitor is reading it. Measured:
+   ~150px of drift over a fifteen-step SOP. */
+.root,
+.root * {
+  overflow-anchor: none;
+}
+
+/* The banner sits where the result's "Your SOP is ready" one will, at the same
+   size, so the swap doesn't move the card. Only the colour differs: green is
+   the finished state, and this isn't it yet. */
+.writingBanner {
+  color: var(--muted-foreground);
+  background: hsl(210, 40%, 98%);
+  border-color: var(--border);
+}
+
+/* Same chip as the editor's "Editing" tag, in the accent colour, so the swap
+   to the real one is a change of word rather than of layout. */
+.writingTag {
+  color: var(--primary);
+}
+
+.pulse {
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+/* The details body is the editor's rich-text box without its toolbar, so the
+   top edge would otherwise sit flush against the row above it. */
+.detailsBody {
+  margin-top: 0.5rem;
+}
+
+.stepIn {
+  animation: stepIn 0.28s ease both;
+}
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(0.375rem); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Placeholder rows, holding the step list's shape until the first step lands.
+   They occupy the same slots real steps will. */
+.ghostNumber {
+  color: transparent;
+  background: var(--muted);
+  border-color: transparent;
+}
+
+.ghostLine {
+  height: 0.9375rem;
+  width: 65%;
+  margin: 0.3125rem 0;
+  border-radius: var(--radius);
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    hsl(210, 40%, 98%) 50%,
+    var(--muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+.ghostLine:nth-child(1) { width: 72%; }
+
+@keyframes shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* Motion here is purely reassurance, so it is the first thing to go. */
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .stepIn,
+  .ghostLine {
+    animation: none;
+  }
+}

@@ -1,0 +1,60 @@
+/* Breadcrumb trail. Sits above the page hero, so it is deliberately quiet:
+   orientation and a route back up, not a focal point. */
+
+.nav {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+  min-width: 0;
+}
+
+.link {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  font-weight: 500;
+  /* Comfortable tap target without visually enlarging the row. */
+  padding: 0.25rem 0;
+}
+
+.link:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.current {
+  color: var(--foreground);
+  font-weight: 600;
+  /* Long page titles truncate rather than wrapping the row onto three lines. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 22rem;
+}
+
+.sep {
+  color: var(--border);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .current {
+    max-width: 12rem;
+  }
+}

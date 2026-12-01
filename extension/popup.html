@@ -1,0 +1,475 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Sendabrief: record a walkthrough</title>
+    <style>
+      /* ── Fonts ──
+         Vendored copies of the exact woff2 files next/font serves for the web
+         app (Inter body, Space Grotesk brand). Regenerate by re-copying from
+         .next/static/media if the app ever changes typefaces. */
+      @font-face {
+        font-family: "Inter";
+        src: url("fonts/inter-latin-var.woff2") format("woff2");
+        font-weight: 100 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("fonts/space-grotesk-latin-var.woff2") format("woff2");
+        font-weight: 300 700;
+        font-display: swap;
+      }
+
+      /* ── Design tokens ──
+         Copied verbatim from the web app's src/app/globals.css. The app is
+         light-only — it declares no dark theme anywhere — so this panel is
+         light-only too rather than inventing a dark ramp the product doesn't
+         have. */
+      :root {
+        color-scheme: light;
+
+        --background:             hsl(0, 0%, 100%);
+        --foreground:             hsl(222, 84%, 5%);
+        --card:                   hsl(0, 0%, 100%);
+        --primary:                hsl(222, 47%, 11%);
+        --primary-foreground:     hsl(210, 40%, 98%);
+        --secondary:              hsl(210, 40%, 96%);
+        --secondary-foreground:   hsl(222, 47%, 11%);
+        --muted:                  hsl(210, 40%, 96%);
+        --muted-foreground:       hsl(215, 18%, 36%);
+        --accent:                 hsl(210, 40%, 96%);
+        --accent-foreground:      hsl(222, 47%, 11%);
+        --destructive:            hsl(0, 84%, 60%);
+        --destructive-subtle:     hsl(0, 84%, 60%, 0.1);
+        --destructive-foreground: hsl(210, 40%, 98%);
+        --border:                 hsl(214, 32%, 91%);
+        --input:                  hsl(214, 32%, 91%);
+        --ring:                   hsl(222, 84%, 5%);
+        --radius:                 0.5rem;
+        --font-brand:             "Space Grotesk", sans-serif;
+
+        /* Panel-only: the app's own surface tint for inset cards
+           (DashboardSidebar .planInner) and its success green
+           (dashboard.module.css). */
+        --surface:                hsl(210, 40%, 98%);
+        --success:                hsl(142, 55%, 35%);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body {
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-width: 260px;
+        padding: 18px;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        background-color: var(--background);
+        color: var(--foreground);
+      }
+
+      /* ── Brand lockup ──
+         Same composition as the app sidebar: untouched logo mark + the
+         wordmark set in Space Grotesk 600 / 0.025em. */
+      /* Trailing margin separates the brand header from the panel content
+         below it, so the lockup reads as its own block. */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.5rem;
+        flex-shrink: 0;
+      }
+      .brand-mark {
+        width: 30px;
+        height: 24px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+      .wordmark {
+        font-family: var(--font-brand);
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        color: var(--foreground);
+      }
+
+      .status-line {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12px;
+        color: var(--muted-foreground);
+        margin-bottom: 14px;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: var(--border);
+      }
+      .dot.green { background: var(--success); }
+      .dot.red { background: var(--destructive); animation: pulse 1.4s ease-in-out infinite; }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 12.5px;
+        padding: 8px 0;
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+      }
+      .row span { white-space: nowrap; }
+
+      .divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 2px 0 10px;
+        flex-shrink: 0;
+      }
+
+      /* Matches the app's .planLink / .logoReplaceBtn link treatment:
+         foreground text, underline at 4px offset, muted on hover. */
+      .link-btn {
+        margin-left: auto;
+        background: none;
+        border: none;
+        padding: 0;
+        color: var(--foreground);
+        font: inherit;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        transition: color 0.15s;
+      }
+      .link-btn:hover { color: var(--muted-foreground); }
+
+      label.toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        cursor: pointer;
+        padding: 4px 0 14px;
+        flex-shrink: 0;
+      }
+      input[type="checkbox"] { accent-color: var(--primary); }
+
+      /* Mirrors src/components/ui/button.module.css: 500 weight, var(--radius),
+         opacity-based hover, 2px focus ring at 2px offset. */
+      button {
+        width: 100%;
+        padding: 0.5rem 1rem;
+        border: none;
+        border-radius: var(--radius);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        flex-shrink: 0;
+        outline: none;
+        transition: background-color 0.15s, opacity 0.15s;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+      }
+      button:disabled { pointer-events: none; opacity: 0.5; }
+
+      /* Vertically stacked action buttons (record/finish/cancel) need a gap
+         between them — they're plain block siblings with no flex gap. */
+      #record-btn, #finish-btn, #cancel-btn { margin-top: 8px; }
+
+      .primary { background-color: var(--primary); color: var(--primary-foreground); }
+      .primary:hover { opacity: 0.9; }
+
+      .secondary { background-color: var(--secondary); color: var(--secondary-foreground); }
+      .secondary:hover { opacity: 0.8; }
+
+      /* Distinct from .secondary (Finish) — outlined red so a destructive,
+         data-losing action never looks the same as a normal action. Built from
+         the app's own --destructive / --destructive-subtle pair. */
+      .danger-outline {
+        background-color: var(--background);
+        color: var(--destructive);
+        border: 1px solid var(--destructive);
+      }
+      .danger-outline:hover { background-color: var(--destructive-subtle); }
+      .danger-outline.armed {
+        background-color: var(--destructive);
+        color: var(--destructive-foreground);
+      }
+
+      .hint {
+        font-size: 11.5px;
+        color: var(--muted-foreground);
+        margin-top: 8px;
+        text-align: center;
+        flex-shrink: 0;
+      }
+
+      /* Fills remaining panel height and scrolls internally — the step feed
+         updates live while this stays open, since a side panel (unlike a
+         popup) doesn't close when the user clicks the page being recorded. */
+      .steps {
+        margin-top: 14px;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      /* Count on the left, step controls pushed to the right edge — same
+         header shape as the app's card headers. */
+      .steps-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        flex-shrink: 0;
+      }
+      .step-count {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--muted-foreground);
+        flex-shrink: 0;
+      }
+      .step-actions {
+        display: flex;
+        gap: 2px;
+        margin-left: auto;
+      }
+
+      /* Square icon button. Needs its own width because the global `button`
+         rule above stretches every button to 100%. Hover treatment matches
+         .recording-delete so the two icon affordances in this panel behave
+         identically. */
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        background: none;
+        color: var(--muted-foreground);
+        line-height: 1;
+      }
+      .icon-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+      .icon-btn:hover {
+        background-color: var(--muted);
+        color: var(--foreground);
+      }
+      .steplist {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 4px;
+        border-radius: var(--radius);
+      }
+      .step-thumb {
+        width: 52px;
+        height: 34px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+        background: var(--muted);
+      }
+      .step-thumb-nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        color: var(--muted-foreground);
+      }
+      .step-text {
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      /* Saved recordings — shown when not actively recording. */
+      .recordings {
+        margin-top: 14px;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .recordings-title {
+        font-size: 11.5px;
+        font-weight: 500;
+        color: var(--muted-foreground);
+        margin-bottom: 8px;
+        flex-shrink: 0;
+      }
+      .recordings-list {
+        flex: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .recording-row {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        border-radius: var(--radius);
+        transition: background-color 0.15s;
+      }
+      .recording-row:hover { background-color: var(--muted); }
+      .recording-open {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+        padding: 7px 8px;
+        border-radius: var(--radius);
+        background: none;
+        border: none;
+        flex: 1;
+        min-width: 0;
+        text-align: left;
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+      }
+      .recording-delete {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        padding: 0;
+        border: none;
+        border-radius: var(--radius);
+        background: none;
+        color: var(--muted-foreground);
+        font-size: 15px;
+        line-height: 1;
+        cursor: pointer;
+        margin-right: 4px;
+        transition: background-color 0.15s, color 0.15s;
+      }
+      .recording-delete:hover {
+        background-color: var(--destructive-subtle);
+        color: var(--destructive);
+      }
+      .recording-title {
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+      .recording-meta {
+        font-size: 11px;
+        color: var(--muted-foreground);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <img class="brand-mark" src="icons/mark.png" alt="" />
+      <span class="wordmark">Sendabrief</span>
+    </div>
+
+    <div class="status-line">
+      <span id="rec-dot" class="dot"></span>
+      <span id="rec-label">Ready to record</span>
+    </div>
+
+    <div class="row">
+      <span id="conn-dot" class="dot"></span>
+      <span id="conn-label">Checking connection…</span>
+      <button id="connect-btn" class="link-btn" style="display:none">Connect</button>
+    </div>
+    <hr class="divider" />
+
+    <label class="toggle-row">
+      <input id="narration-toggle" type="checkbox" />
+      Narrate while you click
+    </label>
+
+    <button id="record-btn" class="primary">Record</button>
+    <button id="finish-btn" class="secondary" style="display:none">Finish &amp; upload</button>
+    <button id="cancel-btn" class="danger-outline" style="display:none">Cancel recording</button>
+    <div id="status" class="hint"></div>
+
+    <div class="steps" id="steps-card" style="display:none">
+      <div class="steps-head">
+        <span id="step-count" class="step-count"></span>
+        <div class="step-actions">
+          <!-- Stroked icons rather than the ↶/↷ glyphs, which render as hairlines
+               at this size and read as specks instead of controls. Same shape
+               language as the app's own inline SVG icons: 24 viewBox, 2px
+               round-capped strokes, currentColor. -->
+          <button
+            id="undo-step-btn"
+            type="button"
+            class="icon-btn"
+            title="Remove the last step"
+            aria-label="Remove the last step"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 14 4 9 9 4" />
+              <path d="M20 20v-7a4 4 0 0 0-4-4H4" />
+            </svg>
+          </button>
+          <button
+            id="redo-step-btn"
+            type="button"
+            class="icon-btn"
+            title="Put back the step you removed"
+            aria-label="Put back the step you removed"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 14 20 9 15 4" />
+              <path d="M4 20v-7a4 4 0 0 1 4-4h12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="step-list" class="steplist"></div>
+    </div>
+
+    <div class="recordings" id="recordings-card" style="display:none">
+      <div class="recordings-title">Saved recordings</div>
+      <div id="recordings-list" class="recordings-list"></div>
+    </div>
+
+    <script src="dist/popup.js" type="module"></script>
+  </body>
+</html>

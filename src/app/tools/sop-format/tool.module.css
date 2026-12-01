@@ -1,0 +1,1045 @@
+/* Free SOP format tool. The builder is the page's reason to exist, so it gets
+   the visual weight; the explanatory breakdown below supports it. */
+
+.hero {
+  text-align: center;
+  padding: 4.5rem 1.5rem 2rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: hsl(222, 47%, 11%, 0.06);
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+  font-family: var(--font-brand);
+}
+
+.subtitle {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 1.5rem 1.5rem 2.5rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+/* The builder is two panes wide, so it gets more room than the prose below. */
+.builderSection {
+  max-width: 72rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-family: var(--font-brand);
+}
+
+/* ── Builder ──────────────────────────────────────────────────────────── */
+
+.builder {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.builderTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.builderTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.25rem;
+}
+
+.builderLead {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  max-width: 34rem;
+}
+
+/* Progress across the ten parts, each linking to its explanation below. */
+.checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0.625rem 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.checkItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.checkMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: 0.625rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.checkItemDone .checkMark {
+  background: hsl(142, 55%, 38%);
+  border-color: hsl(142, 55%, 38%);
+  color: #fff;
+}
+
+.checkItemDone .checkLink { color: var(--foreground); font-weight: 600; }
+
+.checkLink {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--border);
+}
+
+.checkLink:hover { color: var(--primary); border-bottom-color: var(--primary); }
+
+.checkOptional { font-size: 0.75rem; opacity: 0.75; }
+
+/* ── Two-pane workspace ───────────────────────────────────────────────── */
+
+.viewToggle {
+  display: none;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  align-self: flex-start;
+}
+
+.viewBtn {
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: none;
+  border-radius: calc(var(--radius) - 2px);
+  padding: 0.3125rem 0.875rem;
+  cursor: pointer;
+}
+
+.viewBtnOn {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 1px 2px hsl(222, 47%, 11%, 0.08);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.editPane {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  min-width: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.fieldGroupLabel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.25rem;
+}
+
+.ownerRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  /* Without this the select stretches to the tallest cell in the row. */
+  align-items: start;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.9375rem;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+  border-color: var(--primary);
+}
+
+.inputRole { flex: 0 0 10rem; }
+.inputAction { flex: 1 1 12rem; }
+.inputSmall { flex: 1 1 10rem; }
+
+.textarea {
+  resize: vertical;
+  line-height: 1.55;
+  min-height: 3.75rem;
+}
+
+.select {
+  max-width: 100%;
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 0.9rem center, right 0.6rem center;
+  background-size: 0.3rem 0.3rem, 0.3rem 0.3rem;
+  background-repeat: no-repeat;
+  padding-right: 1.75rem;
+}
+
+/* Only these two selects sit in flex rows; sizing through `flex` on the shared
+   class made them 13rem *tall* inside the column-flex fields. */
+.selectBranch { flex: 0 1 13rem; }
+.selectKind { flex: 0 0 8rem; }
+
+/* Per-step timing, mirroring the app editor's clock-prefixed SLA row. */
+.slaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.slaIcon { color: var(--muted-foreground); flex-shrink: 0; }
+
+.slaInput {
+  flex: 1 1 auto;
+  font-size: 0.8125rem;
+  padding: 0.3125rem 0.625rem;
+}
+
+.branchArrow {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.addStepRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.nudge {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: hsl(38, 92%, 32%);
+  background: hsl(38, 92%, 50%, 0.1);
+  border: 1px solid hsl(38, 92%, 50%, 0.3);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+}
+
+.definitionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.definitionRow {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.definitionTerm { flex: 0 0 7rem; font-weight: 600; }
+
+.definitionColon { color: var(--muted-foreground); }
+
+.hint {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.stepList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stepRow {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.stepRow:last-child { border-bottom: none; padding-bottom: 0; }
+
+.stepHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.stepNum {
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Icon-for-number swap on hover. A decision or end badge shows its type icon
+   at rest, which hides the number its branch selects are written in. Hover
+   reveals it in place; colour still carries the type. */
+/* Pointer hidden over the badge: at 26px it would sit on top of the number
+   it just revealed. It returns as soon as the pointer leaves. */
+.stepNum:has(.stepNumOrder) {
+  cursor: none;
+}
+
+.stepNumIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.12s ease;
+}
+
+.stepNumOrder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.stepNum:hover .stepNumIcon {
+  opacity: 0;
+}
+
+.stepNum:hover .stepNumOrder {
+  opacity: 1;
+}
+
+/* Touch devices never fire hover: show the number outright there. */
+@media (hover: none) {
+  .stepNumIcon {
+    opacity: 0;
+  }
+
+  .stepNumOrder {
+    opacity: 1;
+  }
+}
+
+/* Landing flash for a step arrived at from a branch's jump button. */
+.stepRowFlash {
+  animation: stepFlash 1.4s ease-out;
+  border-radius: var(--radius);
+}
+
+@keyframes stepFlash {
+  0% {
+    background: hsl(266, 60%, 45%, 0.16);
+    box-shadow: inset 0 0 0 1px hsl(266, 60%, 45%, 0.35);
+  }
+  60% {
+    background: hsl(266, 60%, 45%, 0.12);
+    box-shadow: inset 0 0 0 1px hsl(266, 60%, 45%, 0.25);
+  }
+  100% {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepNumIcon,
+  .stepNumOrder {
+    transition: none;
+  }
+
+  .stepRowFlash {
+    animation: none;
+    background: hsl(266, 60%, 45%, 0.12);
+  }
+}
+
+/* Purple for a decision, red-free empty state for a row with no action yet.
+   Same colours the product's reader uses, so the mapping is learned here. */
+.stepNumDecision { background: hsl(266, 60%, 45%); }
+.stepNumEnd { background: hsl(0, 60%, 48%); }
+
+.stepNumEmpty {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border: 1px dashed var(--border);
+}
+
+.stepTools {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stepFields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.stepInline {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.branchBox {
+  border-left: 2px solid hsl(266, 60%, 45%, 0.25);
+  padding-left: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.branchHead {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.branchRow {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.iconBtn:hover:not(:disabled) { color: var(--foreground); border-color: var(--foreground); }
+.iconBtn:disabled { opacity: 0.35; cursor: default; }
+
+.ghostBtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+  background: transparent;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 0.375rem 0.75rem;
+  cursor: pointer;
+}
+
+.ghostBtn:hover { border-color: var(--primary); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.875rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryBtn:hover:not(:disabled) { opacity: 0.9; }
+.primaryBtn:disabled { opacity: 0.6; cursor: default; }
+
+/* Second export sits beside the first: same size, less weight. PDF leads
+   because it is the copy that opens anywhere and cannot be edited by accident;
+   Word stays one click away for the "sop format in word" half of the intent. */
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondaryBtn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.secondaryBtn:disabled { opacity: 0.6; cursor: default; }
+
+.actionNote { font-size: 0.875rem; color: var(--muted-foreground); }
+
+.error {
+  font-size: 0.9375rem;
+  color: hsl(0, 65%, 45%);
+}
+
+/* ── Preview pane ─────────────────────────────────────────────────────────
+   Deliberately a copy of the product's own reader (SopDetail.module.css):
+   same numbered track, same purple decision badge, same branch target pills.
+   Someone who builds an SOP here already knows what the app looks like. */
+
+.previewPane {
+  position: sticky;
+  /* Clears the fixed public nav, otherwise the preview title sits under it. */
+  top: 5.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.previewLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.previewCard {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.previewTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  color: var(--foreground);
+  word-break: break-word;
+  padding: 1rem 1rem 0.5rem;
+}
+
+.previewDescription {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  padding: 0 1rem 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.previewSection {
+  padding: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.previewSectionLabel {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin-bottom: 0.625rem;
+}
+
+.previewText {
+  font-size: 0.875rem;
+  color: var(--foreground);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.previewEmpty {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.pStepList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.pStepItem {
+  display: flex;
+  gap: 0.75rem;
+  align-items: stretch;
+  padding: 0.625rem 0;
+}
+
+.pStepItem:first-child { padding-top: 0; }
+.pStepItem:last-child { padding-bottom: 0; }
+
+.pStepTrack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 1.5rem;
+}
+
+.pStepNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Same icon-for-number swap the builder's own badges use. */
+.pStepNumber:has(.stepNumOrder) {
+  cursor: none;
+}
+
+/* Same pill, made clickable: it jumps to the step it names. Font settings
+   are restated because a <button> does not inherit them. */
+.pBranchPillJump {
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.pBranchPillJump:hover {
+  background: hsl(266, 60%, 45%, 0.1);
+  border-color: hsl(266, 60%, 45%, 0.4);
+}
+
+.pBranchPillJump:focus-visible {
+  outline: 2px solid hsl(266, 60%, 45%);
+  outline-offset: 1px;
+}
+
+.pStepNumber:hover .stepNumIcon {
+  opacity: 0;
+}
+
+.pStepNumber:hover .stepNumOrder {
+  opacity: 1;
+}
+
+.pStepNumberDecision { background: hsl(266, 60%, 45%); }
+.pStepNumberEnd { background: hsl(0, 60%, 48%); }
+
+.pStepEndBadge {
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.pStepSlaBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 0.375rem;
+  vertical-align: middle;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.0625rem 0.4375rem;
+}
+
+.pBranchEmpty {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.pDefinitionList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.pDefinitionRow {
+  display: flex;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.pDefinitionTerm { font-weight: 700; color: var(--foreground); flex-shrink: 0; }
+.pDefinitionTerm::after { content: ":"; }
+.pDefinitionText { color: var(--muted-foreground); margin: 0; }
+
+.pStepConnector {
+  width: 2px;
+  flex: 1;
+  min-height: 0.75rem;
+  background: var(--border);
+  margin: 0.2rem 0;
+}
+
+.pStepBody { flex: 1; min-width: 0; }
+
+.pStepTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+.pStepRole { font-weight: 700; }
+
+.pStepTextBlock {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.625rem;
+  margin-top: 0.5rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pBranchList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  padding-left: 0.75rem;
+  border-left: 2px solid hsl(266, 60%, 45%, 0.25);
+}
+
+.pBranchRow {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.pBranchIcon { flex-shrink: 0; color: hsl(266, 60%, 45%); }
+
+.pBranchLabel { font-weight: 600; color: var(--foreground); }
+
+.pBranchPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.125rem 0.5rem 0.125rem 0.3rem;
+  border-radius: 999px;
+  background: var(--accent);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* text-overflow does not apply to a flex container's own text, so the
+   truncating part is its own block. */
+.pBranchPillText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pBranchNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.0625rem;
+  height: 1.0625rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+
+.pRolesRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.pRoleChip {
+  font-size: 0.75rem;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+/* ── The ten parts ───────────────────────────────────────────────────── */
+
+.sectionGrid {
+  display: grid;
+  gap: 1rem;
+  /* min() keeps the 24rem track from forcing the page wider than a phone. */
+  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+}
+
+.sectionCard {
+  position: relative;
+  scroll-margin-top: 5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.5rem 1.5rem 1.5rem 3.5rem;
+}
+
+.sectionNum {
+  position: absolute;
+  left: 1.5rem;
+  top: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sectionCardTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.sectionWhat {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.sectionWhy {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  margin-bottom: 0.75rem;
+}
+
+.sectionExample,
+.sectionMistake {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  margin-bottom: 0.5rem;
+}
+
+.exampleLabel,
+.mistakeLabel {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.125rem;
+}
+
+.exampleLabel { color: var(--primary); }
+.mistakeLabel { color: hsl(0, 55%, 50%); }
+
+/* ── FAQ and closing ─────────────────────────────────────────────────── */
+
+.faqList { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.faqItem {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.25rem 1.375rem;
+}
+
+.faqQ { font-size: 1rem; font-weight: 700; color: var(--foreground); margin-bottom: 0.375rem; }
+.faqA { font-size: 0.9375rem; line-height: 1.6; color: var(--muted-foreground); }
+
+.closing {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  max-width: 44rem;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+}
+
+.closingLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.primaryLink,
+.secondaryLink {
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primaryLink { background: var(--primary); color: var(--primary-foreground); }
+.primaryLink:hover { opacity: 0.9; }
+.secondaryLink { border: 1px solid var(--border); color: var(--foreground); }
+.secondaryLink:hover { border-color: var(--primary); }
+
+/* Below the two-pane breakpoint the preview cannot sit beside the editor, so
+   it becomes a tab. Showing both stacked would bury the download button under
+   a duplicate of everything just typed. */
+@media (max-width: 60rem) {
+  .viewToggle { display: inline-flex; }
+  .workspace { grid-template-columns: minmax(0, 1fr); }
+  .previewPane { position: static; }
+  .workspace[data-view="edit"] .previewPane { display: none; }
+  .workspace[data-view="preview"] .editPane { display: none; }
+}
+
+@media (max-width: 40rem) {
+  .builder { padding: 1.25rem; }
+  .inputRole { flex: 1 1 100%; }
+  .selectBranch { flex: 1 1 100%; }
+  .selectKind { flex: 1 1 100%; }
+  .definitionTerm { flex: 1 1 100%; }
+  /* Stacked, the arrow points at nothing. */
+  .branchArrow { display: none; }
+  .ownerRow { grid-template-columns: minmax(0, 1fr); }
+  .stepHead { flex-direction: row; flex-wrap: wrap; }
+  .stepTools { flex-direction: row; }
+  .stepRow { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,95 @@
+/* The confirmation tab. Its job is to be read once and closed, so the
+   hierarchy is: what happened, where to go, and only then the escape hatch
+   for people who cannot go there. */
+
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background-color: var(--background);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 28rem;
+  text-align: center;
+}
+
+.icon {
+  color: hsl(142, 55%, 34%);
+  margin-bottom: 0.25rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.body {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+}
+
+.aside {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  opacity: 0.85;
+}
+
+/* Deliberately below a divider and visually quieter. It is the right action
+   for a minority of people and the wrong one for everyone else, so it must be
+   findable without competing with "go back to your other tab". */
+.fallback {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  width: 100%;
+}
+
+.fallbackText {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.5rem;
+}
+
+.fallbackButton {
+  /* 44px target. */
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  background: none;
+  border: none;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: opacity 0.15s ease;
+}
+
+.fallbackButton:hover:not(:disabled) {
+  opacity: 0.7;
+}
+
+.fallbackButton:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.fallbackButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fallbackButton { transition: none; }
+}

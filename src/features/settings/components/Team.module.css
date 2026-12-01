@@ -1,0 +1,592 @@
+/* ── Page ── */
+.page {
+  max-width: 42rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (min-width: 640px) {
+  .page { gap: 2.5rem; }
+}
+
+/* ── Section layout ── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionHeader {
+  padding-bottom: 0.125rem;
+}
+
+.sectionTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+.sectionDesc {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+  line-height: 1.55;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media (min-width: 480px) {
+  .card { padding: 1.5rem 1.75rem; }
+}
+
+/* ── Seat progress bar ── */
+.seatBar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.seatFill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* ── Member list ── */
+.memberList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ── Member row ── */
+.memberRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 0.875rem;
+  row-gap: 0.625rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.memberRowRight {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-left: auto;
+  flex-wrap: wrap;
+}
+
+.memberRow:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.memberRow:first-child {
+  padding-top: 0;
+}
+
+/* Avatar always in col 1, spanning both rows */
+.avatar {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.03em;
+  align-self: center;
+}
+
+/* Member info fills remaining space */
+.memberInfo {
+  flex: 1;
+  min-width: 8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+/* The person. Takes the weight the address used to carry. */
+.memberName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/**
+ * The address, demoted to a supporting line.
+ *
+ * Still used at full weight for pending invites, where no account exists yet
+ * and the address is the only identity there is, so this keeps the emphasis it
+ * always had in that context and is overridden only inside .memberInfo.
+ */
+.memberEmail {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.memberInfo .memberEmail {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.joinedDate {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.memberTeams {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* Actions (badge + buttons) sit in col 3, spanning both rows */
+.memberRow > .roleBadge,
+.memberRow > .removeBtn,
+.memberRow > .iconBtn {
+  grid-column: 3;
+  align-self: center;
+}
+
+/* On mobile: badge on row 2 col 2, buttons stay col 3 */
+@media (max-width: 479px) {
+  .memberRow {
+    grid-template-columns: 2rem 1fr auto auto;
+  }
+
+  .memberInfo {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .memberRow > .roleBadge {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .memberRow > .removeBtn {
+    grid-column: 3 / 5;
+    grid-row: 1 / 3;
+  }
+
+  .memberRow > .iconBtn {
+    grid-column: 3;
+    grid-row: 1 / 3;
+  }
+
+  /* Pending row has both iconBtn + removeBtn */
+  .memberRow > .iconBtn + .removeBtn {
+    grid-column: 4;
+    grid-row: 1 / 3;
+  }
+}
+
+/* ── Role badge ── */
+.roleBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.roleOwner {
+  background: hsl(222, 84%, 94%);
+  color: hsl(222, 84%, 40%);
+}
+
+.roleMember {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.roleAdmin {
+  background: hsl(262, 83%, 94%);
+  color: hsl(262, 60%, 45%);
+}
+
+.rolePending {
+  background: hsl(38, 92%, 93%);
+  color: hsl(38, 80%, 38%);
+}
+
+.memberRowWrap {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 15px;
+}
+
+.memberRowWrap:last-child {
+  border-bottom: none;
+}
+
+.memberRowWrap > .memberRow {
+  border-bottom: none;
+}
+
+.roleSelectInline {
+  height: 1.875rem;
+  padding: 0 0.5rem;
+  border: 1.5px solid var(--border);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.roleSelectInline:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+
+.linkBtn {
+  background: none;
+  border: none;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 0.25rem 0;
+}
+
+.linkBtn:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
+
+.permRow {
+  display: flex;
+  gap: 1rem;
+  padding: 0 0 0.75rem 2.625rem;
+}
+
+.permToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+/* ── Remove button ── */
+.removeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: calc(var(--radius) - 4px);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.removeBtn:hover:not(:disabled) {
+  color: var(--destructive);
+  background: hsl(0, 84%, 96%);
+}
+
+.removeBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Invite row ── */
+.inviteRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 480px) {
+  .inviteRow {
+    flex-direction: row;
+    gap: 0.625rem;
+  }
+}
+
+/* ── Input ── */
+.input {
+  flex: 1;
+  height: auto;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 1rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  min-width: 0;
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .input {
+    height: 2.375rem;
+    padding: 0 0.75rem;
+    font-size: 0.875rem;
+  }
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px hsl(222 84% 5% / 0.07);
+}
+
+.input:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: not-allowed;
+}
+
+/* ── Primary button ── */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2.75rem;
+  padding: 0 1.125rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+  flex-shrink: 0;
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .btnPrimary {
+    width: auto;
+    height: 2.5rem;
+  }
+}
+
+.btnPrimary:hover:not(:disabled) { opacity: 0.88; }
+
+.btnPrimary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Errors / hints ── */
+.fieldError {
+  font-size: 0.75rem;
+  color: var(--destructive);
+  line-height: 1.4;
+}
+
+.fieldSuccess {
+  font-size: 0.75rem;
+  color: hsl(142, 71%, 35%);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  padding-top: 0.25rem;
+}
+
+.hintLink {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hintLink:hover { opacity: 0.75; }
+
+/* ── Upgrade prompt ── */
+.upgradePrompt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 0.25rem 0;
+  color: var(--muted-foreground);
+}
+
+.upgradeTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.25rem;
+}
+
+.upgradeBody {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+.upgradeBtn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 2.125rem;
+  padding: 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: center;
+  transition: background 0.15s ease;
+}
+
+.upgradeBtn:hover { background: var(--muted); }
+
+/* ── Empty state ── */
+.emptyState {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  padding: 0.25rem 0;
+}
+
+/* ── Icon button (copy link) ── */
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: calc(var(--radius) - 4px);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.iconBtn:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.iconBtnCopied {
+  color: hsl(142, 71%, 35%);
+}
+
+/* ── Fallback invite URL box ── */
+.fallbackBox {
+  background: hsl(38, 92%, 96%);
+  border: 1px solid hsl(38, 80%, 80%);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 0.875rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.fallbackTitle {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: hsl(38, 80%, 30%);
+  line-height: 1.4;
+}
+
+.fallbackRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 480px) {
+  .fallbackRow { flex-direction: row; }
+}
+
+.fallbackInput {
+  flex: 1;
+  min-width: 0;
+  height: 2.25rem;
+  padding: 0 0.625rem;
+  border: 1px solid hsl(38, 80%, 75%);
+  border-radius: calc(var(--radius) - 4px);
+  background: hsl(38, 92%, 99%);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-family: monospace;
+  width: 100%;
+}
+
+.fallbackInput:focus {
+  outline: none;
+  border-color: hsl(38, 80%, 55%);
+}
+
+.copyBtn {
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  background: hsl(38, 80%, 38%);
+  color: #fff;
+  border-radius: calc(var(--radius) - 4px);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: opacity 0.15s ease;
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .copyBtn { width: auto; }
+}
+
+.copyBtn:hover { opacity: 0.88; }
+
+/* ── Spinner ── */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spin { animation: spin 0.75s linear infinite; }

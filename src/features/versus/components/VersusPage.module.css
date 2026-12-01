@@ -1,0 +1,249 @@
+/* Third-party comparison pages. Shares the visual language of /compare and
+   /best-ai-sop-generators: same hero scale, card treatment, table borders. */
+
+.main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+
+.header {
+  padding: 2.5rem 0 1rem;
+}
+
+.title {
+  font-size: clamp(1.875rem, 4.5vw, 2.875rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--foreground);
+  margin-bottom: 1.125rem;
+}
+
+/* The verdict is the answer, so it is styled as the most important paragraph
+   on the page rather than as an intro. */
+.verdict {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.375rem;
+}
+
+.section {
+  margin-top: 2.5rem;
+}
+
+.h2 {
+  font-size: 1.3125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  margin-bottom: 0.875rem;
+}
+
+.body {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--muted-foreground);
+}
+
+/* ── Table ───────────────────────────────────────────────────────── */
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  min-width: 34rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.table thead th {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dimCell {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.tableNote {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+  margin-top: 0.875rem;
+}
+
+/* ── Pick columns ────────────────────────────────────────────────── */
+.pickGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+
+.pickCol {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.375rem;
+}
+
+.pickTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.75rem;
+}
+
+.pickList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.pickList li {
+  position: relative;
+  padding-left: 1.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.pickList li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* ── FAQs ────────────────────────────────────────────────────────── */
+.faqs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.faqQ {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.4rem;
+}
+
+.faqA {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+
+/* ── Disclosure aside ────────────────────────────────────────────────
+   Visibly separated from the comparison, because the credibility of the page
+   depends on the reader being able to tell where the neutral part ends. */
+.disclosure {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+}
+
+.disclosureTitle {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.625rem;
+}
+
+.disclosureActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.125rem;
+}
+
+.disclosureCta {
+  display: inline-block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.625rem 1.125rem;
+  border-radius: calc(var(--radius) - 2px);
+  transition: opacity 0.15s ease;
+}
+
+.disclosureCta:hover {
+  opacity: 0.85;
+}
+
+.disclosureLink {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.disclosureLink:hover {
+  opacity: 0.7;
+}
+
+/* ── Related ─────────────────────────────────────────────────────── */
+.related {
+  margin-top: 3rem;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem;
+}
+
+.relatedGrid a {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--foreground);
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.125rem;
+  transition: opacity 0.15s ease;
+}
+
+.relatedGrid a:hover {
+  opacity: 0.7;
+}

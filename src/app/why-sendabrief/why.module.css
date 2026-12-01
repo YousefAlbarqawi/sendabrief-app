@@ -1,0 +1,245 @@
+.hero {
+  text-align: center;
+  padding: 3rem 1.25rem 2rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .hero { padding: 5rem 1.5rem 3rem; }
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: hsl(222, 47%, 11%, 0.06);
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+  font-family: var(--font-brand);
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 2rem 1.25rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .section { padding: 3rem 1.5rem; }
+}
+
+.sectionTitle {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  margin-bottom: 2rem;
+  text-align: center;
+  font-family: var(--font-brand);
+}
+
+/* ── The four claims ──────────────────────────────────────────────
+   Each claim is a card: the promise as the heading, then the specific
+   mechanism that enforces it, then the checkable detail as a list. The
+   list is what stops the page reading as slogans. */
+.claims {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.claim {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.5rem;
+}
+@media (min-width: 640px) {
+  .claim { padding: 2rem; }
+}
+
+.claimNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-bottom: 0.875rem;
+}
+
+.claimTitle {
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  font-weight: 750;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  margin-bottom: 0.625rem;
+  font-family: var(--font-brand);
+}
+
+.claimBody {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+  max-width: 46rem;
+}
+
+.proofList {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: 0.625rem;
+}
+
+.proofItem {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.proofIcon {
+  flex-shrink: 0;
+  margin-top: 0.1875rem;
+  color: var(--primary);
+}
+
+/* ── Honesty block ────────────────────────────────────────────────
+   Stating the limits in our own words is the strongest own-brand move
+   on the page: it is the one section a competitor's marketing cannot
+   copy without sounding defensive. Muted card so it reads as candour,
+   not as a warning. */
+.limits {
+  background: hsl(210, 40%, 98%);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.5rem;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .limits { padding: 2rem; }
+}
+
+.limitsList {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.limitsItem {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+}
+
+.limitsIntro {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--foreground);
+}
+
+.ctaRow {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: var(--radius);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+.ctaPrimary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.ctaPrimary:hover { transform: translateY(-1px); }
+
+.ctaSecondary {
+  background: transparent;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+}
+
+.ctaSecondary:hover { border-color: var(--primary); }
+
+.ctaNote {
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  margin-top: 1rem;
+}
+
+.related {
+  padding: 1rem 1.25rem 3rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  text-align: center;
+}
+@media (min-width: 640px) {
+  .related { padding: 1.5rem 1.5rem 5rem; }
+}
+
+.relatedGrid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin-top: 1.5rem;
+}
+
+.relatedLink {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1rem;
+  text-decoration: none;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease;
+}
+
+.relatedLink:hover { border-color: var(--primary); }

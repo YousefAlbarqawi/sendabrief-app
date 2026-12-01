@@ -1,0 +1,38 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--secondary);
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+
+.bannerSuccess {
+  background: hsl(142, 55%, 96%);
+  border-color: hsl(142, 40%, 82%);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: hsl(142, 60%, 30%);
+}
+
+.text {
+  flex: 1;
+  min-width: 12rem;
+  line-height: 1.5;
+}
+
+.text strong { font-weight: 650; }
+
+.link {
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+}
+.link:hover { text-decoration: underline; text-underline-offset: 2px; }

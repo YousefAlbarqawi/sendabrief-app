@@ -1,0 +1,65 @@
+/* The extension handshake prompt, shared by /try and the dashboard's screen
+   recording page. Lifted from try.module.css's .ext* rules so both surfaces
+   stay identical by construction rather than by two people remembering to
+   keep them in sync. */
+
+.prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.icon { color: var(--muted-foreground); }
+
+.title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+
+.text {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  max-width: 30rem;
+}
+
+.btn { margin-top: 0.375rem; }
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.retry:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Explains why a reload is the fix, under the reload control itself. */
+.hint {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  max-width: 26rem;
+}
+
+.error {
+  margin-top: 0.875rem;
+  padding: 0.625rem 0.75rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: hsl(0, 70%, 35%);
+  background: var(--destructive-subtle);
+  border-radius: var(--radius);
+}
+
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }

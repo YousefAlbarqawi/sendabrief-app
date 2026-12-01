@@ -1,0 +1,35 @@
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+/* Wrapper for any loading skeleton. Skeletons reuse the real components'
+ * classes to match their layout, which drags along hover styles and
+ * cursor: pointer. This makes the whole placeholder inert. */
+.root {
+  pointer-events: none;
+  user-select: none;
+}
+
+.bar {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    hsl(210, 40%, 92%) 50%,
+    var(--muted) 75%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 9999px;
+}
+
+.block {
+  composes: bar;
+  border-radius: var(--radius);
+}
+
+.circle {
+  composes: bar;
+  border-radius: 50%;
+}

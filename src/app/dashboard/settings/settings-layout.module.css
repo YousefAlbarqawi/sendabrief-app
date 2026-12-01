@@ -1,0 +1,24 @@
+.container {
+  max-width: 56rem;
+}
+
+.heading {
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+}
+
+.content {
+  margin-top: 1.75rem;
+}

@@ -1,0 +1,76 @@
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+/* `overflow-x: hidden` computes `overflow-y` to auto, which makes body a
+   scroll container. Deliberately left without a height so it is the document
+   that scrolls: giving body `height: 100%` makes it scroll its own overflow
+   instead, and `window.scrollTo` (which targets the document) silently stops
+   working on every long page. */
+body { line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img, video { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; }
+
+/* ── Design tokens ── */
+:root {
+  --background:            hsl(0, 0%, 100%);
+  --foreground:            hsl(222, 84%, 5%);
+  --card:                  hsl(0, 0%, 100%);
+  --card-foreground:       hsl(222, 84%, 5%);
+  --popover:               hsl(0, 0%, 100%);
+  --popover-foreground:    hsl(222, 84%, 5%);
+  --primary:               hsl(222, 47%, 11%);
+  --primary-foreground:    hsl(210, 40%, 98%);
+  --secondary:             hsl(210, 40%, 96%);
+  --secondary-foreground:  hsl(222, 47%, 11%);
+  --muted:                 hsl(210, 40%, 96%);
+  --muted-foreground:      hsl(215, 18%, 36%);
+  --accent:                hsl(210, 40%, 96%);
+  --accent-foreground:     hsl(222, 47%, 11%);
+  --destructive:           hsl(0, 84%, 60%);
+  --destructive-subtle:    hsl(0, 84%, 60%, 0.1);
+  --destructive-foreground:hsl(210, 40%, 98%);
+  --border:                hsl(214, 32%, 91%);
+  --input:                 hsl(214, 32%, 91%);
+  --ring:                  hsl(222, 84%, 5%);
+  --radius:                0.5rem;
+  --font-brand:            'Space Grotesk', sans-serif;
+}
+
+/* ── Base ── */
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+a { color: inherit; text-decoration: none; }
+button { background: none; border: none; }
+
+/* Text for screen readers only. Nothing here loads Tailwind's utilities, so
+   `sr-only` has to be defined: without it the markup using it printed its
+   supposedly hidden text on screen. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ── Print / PDF export ── */
+@media print {
+  /* Hide layout chrome */
+  nav, header, aside,
+  [data-sidebar], [data-header] {
+    display: none !important;
+  }
+
+  /* margin-top: 0.5cm gives breathing room on page 2+ but is too small
+     for Chrome to render its running date/title header (~0.635cm needed). */
+  @page {
+    margin: 0.8cm 0 0 0;
+  }
+}

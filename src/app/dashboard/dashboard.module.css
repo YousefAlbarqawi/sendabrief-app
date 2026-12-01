@@ -1,0 +1,418 @@
+.page {
+  width: 100%;
+}
+
+.welcomeBanner {
+  background: hsl(142, 60%, 94%);
+  border: 1px solid hsl(142, 50%, 80%);
+  border-radius: var(--radius);
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  color: hsl(142, 50%, 25%);
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.pageTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.pageSubtitle {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+}
+
+.statGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  margin-bottom: 2rem;
+}
+@media (min-width: 640px) { .statGrid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .statGrid { grid-template-columns: 1fr 1fr 1fr; } }
+
+/* Stat card */
+.statCard {
+  position: relative;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  transition: box-shadow 0.15s;
+}
+.statCard:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+.statHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1.5rem 0.5rem;
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.statIconWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.statIcon { width: 1rem; height: 1rem; color: var(--muted-foreground); }
+
+.statArrow {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--muted-foreground);
+  opacity: 0;
+  transition: opacity 0.15s;
+  text-decoration: none;
+}
+.statCard:hover .statArrow { opacity: 1; }
+.statArrow:hover { color: var(--foreground); }
+
+.statBody { padding: 0 1.5rem 1.5rem; }
+
+.statValue {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.statDesc {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+}
+
+/* Empty state */
+.emptyCard {
+  border-radius: var(--radius);
+  border: 2px dashed var(--border);
+  background-color: var(--card);
+}
+
+.emptyBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1rem;
+  text-align: center;
+  gap: 1.25rem;
+}
+
+.emptyIconWrap {
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--muted);
+}
+
+.emptyIcon { width: 1.5rem; height: 1.5rem; color: var(--muted-foreground); }
+
+.emptyTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.emptyText {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  max-width: 20rem;
+  line-height: 1.6;
+  margin-top: 0.375rem;
+}
+
+/* Recent activity */
+.section {
+  margin-top: 2rem;
+}
+
+.sectionTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.activityItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.activityItem:hover {
+  border-color: hsl(222, 47%, 60%);
+  box-shadow: 0 2px 6px hsl(222, 47%, 11%, 0.06);
+}
+
+.activityItemTitle {
+  flex: 1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activityItemMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.activityBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.175rem 0.575rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.activityDate {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.activitySteps {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.875rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.viewAll:hover {
+  color: var(--foreground);
+}
+
+/* ── SOP coverage widget (Team / Agency) ────────────────────────────────── */
+
+.sectionSubtitle {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin: -0.5rem 0 1rem;
+}
+
+.listLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 1.5rem 0 0.25rem;
+}
+
+.sectionHint {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  margin: 0 0 0.75rem;
+  max-width: 42rem;
+}
+
+.coverageList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.coverageItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.coverageItem:hover {
+  border-color: hsl(222, 47%, 60%);
+  box-shadow: 0 2px 6px hsl(222, 47%, 11%, 0.06);
+}
+
+.coverageItemTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.coverageItemTitle {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.coverageItemStat {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.coverageItemStatFull {
+  color: hsl(142 55% 35%);
+}
+
+.coverageItemStale {
+  border-color: hsl(38 80% 72%);
+}
+
+.coverageItemStatStale {
+  color: hsl(32 80% 38%);
+}
+
+.coverageItemTrack {
+  position: relative;
+  height: 4px;
+  background: var(--muted);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.coverageItemFill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 9999px;
+  min-width: 0;
+  transition: width 0.4s ease;
+}
+
+.coverageItemFillFull {
+  background: hsl(142 55% 40%);
+}
+
+/* Amber stale segment, positioned absolutely after the confirmed fill */
+.coverageItemFillStale {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: hsl(38 90% 55%);
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+/* ── Gated New SOP button (at plan limit) ────────────────────────────────── */
+
+.limitedNewBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+}
+
+/* ── Empty-state suggestions ──────────────────────────────────────────── */
+/* Named processes for someone stuck on what to write, drawn from the
+   function they picked during onboarding. */
+
+.emptySuggestions {
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.emptySuggestionsLabel {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  margin-bottom: 0.5rem;
+}
+
+.emptySuggestionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.emptySuggestion {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.4375rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.emptySuggestion:hover {
+  border-color: var(--primary);
+  background: var(--muted);
+}
+
+.emptySuggestion:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emptySuggestion { transition: none; }
+}

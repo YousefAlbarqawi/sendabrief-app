@@ -1,0 +1,649 @@
+.page {
+  max-width: 72rem;
+}
+
+/* ── Header ──────────────────────────────────────────────────────── */
+.header {
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-family: var(--font-brand), sans-serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  max-width: 46rem;
+}
+
+.rangeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.rangeLabel {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-right: 0.15rem;
+}
+
+.rangeTab {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.rangeTab:hover {
+  opacity: 0.7;
+}
+
+.rangeTabActive {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ── Sections ────────────────────────────────────────────────────── */
+.section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.sectionTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.3rem;
+}
+
+.sectionNote {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1.25rem;
+}
+
+/* A panel inside a drawer. Same rhythm as .section, without the second card
+   border that nesting a card inside a card would produce. */
+.block {
+  margin-bottom: 2rem;
+}
+
+.block:last-child {
+  margin-bottom: 0;
+}
+
+.blockTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.3rem;
+}
+
+/* ── Plain-English tags ──────────────────────────────────────────── */
+/* Sits under the number it explains, not in a glossary, because a definition
+   kept elsewhere does not get read. */
+.eli5 {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  margin-top: 0.4rem;
+  padding-left: 0.5rem;
+  border-left: 2px solid color-mix(in srgb, var(--primary) 30%, var(--border));
+}
+
+/* ── Headline numbers ────────────────────────────────────────────── */
+.headlineSection {
+  border-color: color-mix(in srgb, var(--primary) 30%, var(--border));
+}
+
+.headlineGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.headline {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 1.125rem 1.25rem;
+  background: var(--background);
+}
+
+.headlineValue {
+  font-family: var(--font-brand), sans-serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--foreground);
+}
+
+.headlineLabel {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-top: 0.35rem;
+}
+
+.headlineEli5 {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  margin-top: 0.5rem;
+}
+
+.headlineSource {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Drawers ─────────────────────────────────────────────────────── */
+/* Native <details>, so the fold costs no client JavaScript and the whole page
+   stays server-rendered HTML. */
+.drawer {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 1.25rem;
+}
+
+.drawerSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.125rem 1.5rem;
+  cursor: pointer;
+  list-style: none;
+  transition: opacity 0.15s ease;
+}
+
+.drawerSummary::-webkit-details-marker {
+  display: none;
+}
+
+.drawerSummary:hover {
+  opacity: 0.7;
+}
+
+.drawerSummary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+  border-radius: var(--radius);
+}
+
+.drawerQuestion {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  padding-left: 1.25rem;
+  position: relative;
+}
+
+/* Chevron drawn in CSS so the fold state is visible without an icon import. */
+.drawerQuestion::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.32em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid var(--muted-foreground);
+  border-bottom: 1.5px solid var(--muted-foreground);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+
+.drawer[open] .drawerQuestion::before {
+  transform: rotate(45deg);
+  top: 0.24em;
+}
+
+.drawerDetail {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  padding-left: 1.25rem;
+}
+
+.drawerBody {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  margin-top: 0.25rem;
+}
+
+/* ── Stat tiles ──────────────────────────────────────────────────── */
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.75rem;
+}
+
+.stat {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 0.875rem 1rem;
+  background: var(--background);
+}
+
+.statValue {
+  font-family: var(--font-brand), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+  line-height: 1.1;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+}
+
+/* ── Funnel ──────────────────────────────────────────────────────── */
+.funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.funnelStep {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem 1rem;
+  align-items: baseline;
+}
+
+.funnelLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.funnelHint {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-top: 0.1rem;
+  line-height: 1.45;
+}
+
+.funnelNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.funnelCount {
+  font-family: var(--font-brand), sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.funnelRate {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+.funnelRateUnknown {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+.bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--muted);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+/* ── Daily chart ─────────────────────────────────────────────────── */
+.chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 8rem;
+  padding-top: 0.5rem;
+  overflow-x: auto;
+}
+
+.chartCol {
+  flex: 1 1 0;
+  min-width: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1px;
+  height: 100%;
+}
+
+.segSignup {
+  background: var(--primary);
+  border-radius: 2px 2px 0 0;
+}
+
+.segSop {
+  background: color-mix(in srgb, var(--primary) 55%, white);
+}
+
+.segAnon {
+  background: color-mix(in srgb, var(--primary) 25%, white);
+  border-radius: 0 0 2px 2px;
+}
+
+.legend {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 0.875rem;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Lists / tables ──────────────────────────────────────────────── */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.listTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.75rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.8125rem;
+}
+
+.rowLabel {
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowCount {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.rowBar {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--muted);
+  overflow: hidden;
+  margin-bottom: 0.15rem;
+}
+
+.rowBarFill {
+  height: 100%;
+  background: color-mix(in srgb, var(--primary) 70%, white);
+  border-radius: 999px;
+}
+
+/* ── Notices ─────────────────────────────────────────────────────── */
+.notice {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  padding: 0.875rem 1rem;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.noticeWarn {
+  border-color: color-mix(in srgb, var(--destructive) 35%, var(--border));
+  background: var(--destructive-subtle);
+  color: var(--foreground);
+}
+
+.empty {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+/* ── External links ──────────────────────────────────────────────── */
+.linkRow {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.extLink {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: none;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--background);
+  transition: opacity 0.15s ease;
+}
+
+.extLink:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 640px) {
+  .funnelStep {
+    grid-template-columns: 1fr;
+  }
+
+  .funnelNumbers {
+    justify-self: start;
+  }
+}
+
+/* ── Insights (the explanation layer) ────────────────────────────── */
+.insightGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.insight {
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: calc(var(--radius) - 2px);
+  padding: 0.875rem 1rem;
+  background: var(--background);
+}
+
+.insight_problem {
+  border-left-color: var(--destructive);
+  background: var(--destructive-subtle);
+}
+
+.insight_watch {
+  border-left-color: color-mix(in srgb, var(--primary) 60%, orange);
+}
+
+.insight_good {
+  border-left-color: color-mix(in srgb, var(--primary) 70%, green);
+}
+
+.insight_info {
+  border-left-color: var(--border);
+}
+
+.insightHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.3rem;
+}
+
+.insightBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+
+.insightTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.insightMetric {
+  font-family: var(--font-brand), sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.insightText {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  margin-bottom: 0.4rem;
+}
+
+.insightAction {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--foreground);
+}
+
+.insightAction strong {
+  font-weight: 600;
+}
+
+/* ── Web vitals colour states ────────────────────────────────────── */
+.vital_good {
+  color: color-mix(in srgb, var(--foreground) 55%, green);
+}
+
+.vital_watch {
+  color: color-mix(in srgb, var(--foreground) 45%, orange);
+}
+
+.vital_problem {
+  color: var(--destructive);
+}
+
+.vital_none {
+  color: var(--muted-foreground);
+}
+
+.vitalTarget {
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+
+/* The verdict word next to a vital, so the number does not have to be read
+   against a threshold held in the reader's head. */
+.vitalVerdict {
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.rowSecondary {
+  font-weight: 400;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.noticeInline {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  padding: 0.75rem 0.875rem;
+  margin-top: 1rem;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--border);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.noticeInline strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.filterNote {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-top: 1rem;
+  overflow-x: auto;
+}
+
+.filterNote code {
+  font-size: 0.7rem;
+  background: var(--muted);
+  padding: 0.15rem 0.35rem;
+  border-radius: 3px;
+}

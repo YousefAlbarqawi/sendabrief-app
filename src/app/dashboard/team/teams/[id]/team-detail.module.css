@@ -1,0 +1,415 @@
+.wrapper {
+  max-width: 48rem;
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.75rem;
+  transition: color 0.15s;
+}
+
+.backLink:hover {
+  color: var(--foreground);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.titleInput {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.125rem 0.4375rem;
+  margin-left: -0.4375rem;
+  background: transparent;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.titleInput:hover {
+  border-color: var(--border);
+  background: var(--muted);
+}
+
+.titleInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--background);
+}
+
+.descInput {
+  width: 100%;
+  max-width: 30rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius);
+  padding: 0.25rem 0.4375rem;
+  margin-left: -0.4375rem;
+  margin-top: 0.25rem;
+  background: transparent;
+  font-family: inherit;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.descInput:hover {
+  border-color: var(--border);
+  background: var(--muted);
+}
+
+.descInput:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--background);
+}
+
+.descInput::placeholder {
+  color: var(--muted-foreground);
+  opacity: 0.7;
+}
+
+.deleteBtn {
+  flex-shrink: 0;
+}
+
+.savedHint {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-top: 0.375rem;
+}
+
+/* ── Tab bar ──────────────────────────────────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .tabs { gap: 1.5rem; }
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.75rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tab:hover {
+  color: var(--foreground);
+}
+
+.tabActive {
+  color: var(--foreground);
+  border-bottom-color: var(--primary);
+}
+
+.tabCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.tabActive .tabCount {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* ── Add row ──────────────────────────────────────────────────────────────── */
+
+.addRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.addSelect {
+  height: 2.375rem;
+  padding: 0 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  font-family: inherit;
+  max-width: 18rem;
+  width: 100%;
+}
+
+.addSelect:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.roleSelect {
+  height: 1.875rem;
+  padding: 0 0.5rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.roleSelect:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.roleBadgeStatic {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+
+/* ── Rows list ────────────────────────────────────────────────────────────── */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.rowWrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.rowWrap > .row {
+  border: none;
+  border-radius: 0;
+}
+
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+}
+
+.subheading {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 1.25rem 0 0.5rem;
+}
+
+.permRow {
+  display: flex;
+  gap: 1.25rem;
+  padding: 0 1rem 0.75rem 3.125rem;
+}
+
+.permToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.rowLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-width: 0;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.rowIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.rowLabel {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowMeta {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.guestBadge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.0625rem 0.5rem;
+  flex-shrink: 0;
+}
+
+.removeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius);
+  border: none;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s, color 0.15s;
+}
+
+.removeBtn:hover {
+  background: var(--destructive-subtle);
+  color: var(--destructive);
+}
+
+/* ── Empty state ──────────────────────────────────────────────────────────── */
+
+.emptyState {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+
+.errorText {
+  font-size: 0.8125rem;
+  color: var(--destructive);
+  background: var(--destructive-subtle);
+  border: 1px solid var(--destructive);
+  border-radius: var(--radius);
+  padding: 0.625rem 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Linked-SOP gap warning (procedure added without what it links to) ────── */
+
+.linkGapWarning {
+  margin: 0.75rem 0;
+  padding: 0.625rem 0.75rem;
+  border-left: 3px solid hsl(38, 92%, 45%);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: hsl(38, 92%, 50%, 0.1);
+}
+
+.linkGapText {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--foreground);
+  margin: 0 0 0.5rem;
+}
+
+.linkGapBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 0.25rem);
+  background: var(--background);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.linkGapBtn:hover:not(:disabled) {
+  background: var(--muted);
+}
+
+.linkGapBtn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

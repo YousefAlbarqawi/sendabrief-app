@@ -1,0 +1,182 @@
+/* First-run checklist. Uses the dashboard's card treatment so it reads as
+   part of the page rather than an overlay bolted onto it. */
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--card);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+  line-height: 1.35;
+}
+
+.sub {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+  line-height: 1.6;
+  max-width: 38rem;
+}
+
+.dismiss {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* 44px target, drawn smaller. */
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.5rem -0.5rem 0 0;
+  border: none;
+  background: none;
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.dismiss:hover:not(:disabled) {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+.dismiss:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.dismiss:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  margin-top: 1.125rem;
+}
+
+.track {
+  height: 0.25rem;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--muted);
+  margin-top: 0.375rem;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.list {
+  list-style: none;
+  margin-top: 1.125rem;
+  display: grid;
+  gap: 0.875rem;
+}
+
+.item,
+.itemDone {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.mark,
+.markDone {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.125rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+}
+
+.markDone {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.itemBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.itemLabel {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+
+.itemLink {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radius);
+}
+
+.itemLink:hover {
+  opacity: 0.7;
+}
+
+.itemLink:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.itemHint {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .dismiss {
+    transition: none;
+  }
+}

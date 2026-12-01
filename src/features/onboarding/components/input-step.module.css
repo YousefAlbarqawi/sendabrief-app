@@ -1,0 +1,265 @@
+/*
+ * Step 3 of onboarding: the real input, in the flow's own visual language.
+ *
+ * Deliberately the same card, border, radius, and type scale as the two
+ * question screens in welcome.module.css. The point of the step is that the
+ * flow does not change shape underneath someone when it stops asking and
+ * starts working, so nothing here invents a new look.
+ *
+ * The forms rendered inside carry their own module CSS and are not restyled.
+ * They sit directly in the card rather than inside the `/dashboard/sops/new`
+ * panel, because a bordered panel inside a bordered card is two frames around
+ * one thing.
+ *
+ * Light mode only, matching the rest of the app.
+ */
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.5);
+  background: var(--card);
+  padding: 2rem 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.5rem 1.125rem;
+  }
+}
+
+/* ── Head ─────────────────────────────────────────────────────────────── */
+
+/* Back, above the fold, for the four inputs whose form is tall enough to push
+   the footer off screen. Text, not a control: underlined like the footer exits
+   so it is recognisably pressable, and it fades on hover the way every other
+   hover in the app does. It had a background wash and a sliding arrow, which
+   made a link look like a button sitting on top of the heading. */
+.topBack {
+  /* Block-level flex, so the heading below always starts its own row. */
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  margin: -0.5rem 0 0.75rem -0.5rem;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.topBack:hover:not(:disabled) {
+  opacity: 0.65;
+}
+
+.topBack:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.topBack:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topBack {
+    transition: none;
+  }
+}
+
+.heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  line-height: 1.25;
+}
+
+/* Focused programmatically on arrival, so it must not draw a ring there,
+   only when reached by keyboard. */
+.heading:focus {
+  outline: none;
+}
+
+.heading:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+.sub {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+  margin-top: 0.5rem;
+  line-height: 1.6;
+  max-width: 34rem;
+}
+
+/* The answer from step 2, carried forward. Reads as a quiet receipt, not a
+   second heading competing with the one above it. */
+.threadChip {
+  margin-top: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+  /* A long custom process should wrap, never stretch the card. */
+  overflow-wrap: anywhere;
+}
+
+.threadChip strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.error {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--destructive, hsl(0, 72%, 44%));
+  line-height: 1.5;
+}
+
+/* Sits directly above the form and says what to feed this input, so the
+   answer is on screen before anyone clicks into a field. Same callout the
+   /try generator carries per method.
+
+   Full width, unlike the prose above it: this is a bordered box sitting
+   directly on top of a full-width form, so a 34rem cap left it visibly short
+   of the field it belongs to and read as a stray card. */
+.inputHint {
+  margin-top: 1.5rem;
+  padding: 0.5rem 0.6875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+/* ── Form + editor slots ──────────────────────────────────────────────── */
+
+.formSlot {
+  margin-top: 1.5rem;
+}
+
+/* The hint already carries the gap above the form, so the form tightens up
+   under it. Describe renders no hint here and keeps the full gap. */
+.inputHint + .formSlot {
+  margin-top: 0.75rem;
+}
+
+.editorSlot {
+  margin-top: 1.5rem;
+}
+
+/* Inert on purpose: a placeholder that pulses or looks pressable reads as a
+   control someone should click while a chunk is still downloading. */
+.formSkeleton {
+  min-height: 12rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  pointer-events: none;
+}
+
+/* Stand-in for the draft editor while its chunk loads. Sized so the document
+   does not collapse under the reader mid-swap; see EditorPlaceholder. */
+.editorSkeleton {
+  min-height: 34rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+/* Same two exits as every other screen in the flow, in the same place. A
+   flow whose escape hatch moves between screens is a flow people stop
+   trusting. */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.skip,
+.back {
+  min-height: 2.5rem;
+  padding: 0.5rem 0.25rem;
+  background: none;
+  border: none;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: var(--radius);
+  transition: color 0.15s ease;
+}
+
+.skip:hover:not(:disabled),
+.back:hover:not(:disabled) {
+  color: var(--foreground);
+}
+
+.skip:focus-visible,
+.back:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.skip:disabled,
+.back:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Skip stays on the right whether or not the footer Back is rendered beside
+   it. Without this, the four inputs that carry Back at the top of the card
+   leave Skip as the only child, and space-between parks it on the left: the
+   exit moves between screens, which is exactly what the footer exists to
+   prevent. */
+.skip {
+  margin-left: auto;
+}
+
+.back {
+  margin-right: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skip,
+  .back {
+    transition: none;
+  }
+}

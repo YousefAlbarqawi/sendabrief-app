@@ -1,0 +1,91 @@
+/* Shimmer keyframe */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--muted) 25%,
+    hsl(210, 40%, 92%) 50%,
+    var(--muted) 75%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--radius);
+}
+
+/* ── Layout wrappers ── */
+.page {
+  width: 100%;
+}
+
+/* ── Page header ── */
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.titleBar {
+  height: 2rem;
+  width: 14rem;
+  max-width: 100%;
+  composes: shimmer;
+}
+
+.subtitleBar {
+  height: 1rem;
+  width: 22rem;
+  max-width: 100%;
+  composes: shimmer;
+}
+
+.headerBtn {
+  height: 2.25rem;
+  width: 7.5rem;
+  flex-shrink: 0;
+  composes: shimmer;
+}
+
+.statLabelBar {
+  height: 0.75rem;
+  width: 6rem;
+  composes: shimmer;
+}
+
+/* ── Full-page content block (SOP editor, settings form) ── */
+.contentBlock {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Textarea-like block ── */
+.textareaBlock {
+  height: 10rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  composes: shimmer;
+}
+
+/* ── Section heading ── */
+.sectionTitle {
+  height: 1.125rem;
+  width: 9rem;
+  margin-bottom: 1rem;
+  composes: shimmer;
+}

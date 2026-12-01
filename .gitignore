@@ -1,0 +1,83 @@
+# dependencies
+node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+.playwright/
+scripts/test-results.json
+
+# next.js
+/.next/
+/out/
+.turbo/
+
+# production
+/build
+/dist
+
+# env files
+.env
+.env*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+.recovery/
+
+# tool output / scratch
+.playwright-mcp/
+graphify-out/
+.rtk/
+*.graphify-bak
+*.log
+npm-debug.log*
+yarn-error.log*
+.eslintcache
+.cache/
+*.pid
+
+# editors
+.idea/
+.vscode/
+*.swp
+
+# agent / assistant local config
+.agents/
+skills-lock.json
+
+# internal docs, research, marketing (not needed to run the app)
+/docs/
+/competitor-profiles/
+/ai-visibility/
+Hermes Memory.md
+sendabrief-product.md
+SendABrief_Marketing_Strategy.docx
+
+# design source assets not served by the app (public/ is served)
+/*.png
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Google service account keys (Search Console fetch). The key is a credential:
+# anyone holding it can read the property. Kept out of the repo by pattern as
+# well as by convention, because the download lands wherever the browser puts it.
+*service-account*.json
+*serviceaccount*.json
+gsc-*key*.json
+gsc-key.json
+
+# Directory account passwords, keep out of git
+marketing-assets/submissions/CREDENTIALS.md

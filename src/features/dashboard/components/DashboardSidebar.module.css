@@ -1,0 +1,338 @@
+/* ── Shared sidebar styles ─────────────────────────────────────────── */
+.aside {
+  display: flex;
+  flex-direction: column;
+  width: 16rem;
+  flex-shrink: 0;
+  border-right: 1px solid var(--border);
+  background-color: var(--background);
+  /* Fills the wrapper, which fills the shell. Was `100vh`, which is the same
+     number until the browser is resolving it against a viewport it thinks has
+     not changed. */
+  height: 100%;
+  overflow-y: auto;
+  transition: width 0.15s ease;
+}
+
+.asideCollapsed {
+  width: 4.5rem;
+  overflow-x: hidden;
+}
+
+/* Inside the mobile drawer the aside should fill the drawer width */
+.drawer .aside {
+  width: 100%;
+}
+
+/* ── Desktop wrapper, hidden on mobile ────────────────────────────── */
+.desktopWrapper {
+  display: none;
+}
+/* Deliberately not `position: sticky`.
+ *
+ * There is nothing for it to stick to: the shell is a fixed-height flex row
+ * that never scrolls, and the scrolling happens in `.main`, a sibling. What it
+ * did do was promote the sidebar to its own composited layer, sized once and
+ * transitioned on `width`. Collapsing it left that layer holding the old
+ * geometry, so the sidebar, its border, and the pane beside it all stopped
+ * short of the window with bare white below, and only a scroll (a repaint)
+ * cleared it. Uncollapsed the layer happened to match, which is why it looked
+ * like a collapse-only bug.
+ */
+@media (min-width: 768px) {
+  .desktopWrapper {
+    display: block;
+    height: 100%;
+    flex-shrink: 0;
+    transition: width 0.15s ease;
+  }
+}
+
+.desktopWrapperCollapsed {
+  width: 4.5rem;
+}
+
+/* ── Mobile backdrop ────────────────────────────────────────────────── */
+.backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.4);
+  animation: fadeIn 0.2s ease;
+}
+@media (min-width: 768px) {
+  .backdrop { display: none; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ── Mobile drawer ──────────────────────────────────────────────────── */
+.drawer {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 50;
+  width: 80vw;
+  max-width: 24rem;
+  animation: slideIn 0.25s ease;
+}
+@media (min-width: 768px) {
+  .drawer { display: none; }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slideOut {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ── Closing states ─────────────────────────────────────────────────── */
+.backdropClosing {
+  animation: fadeOut 0.25s ease forwards;
+}
+
+.drawerClosing {
+  animation: slideOut 0.25s ease forwards;
+}
+
+/* ── Logo area ─────────────────────────────────────────────────────── */
+.logoArea {
+  display: flex;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.asideCollapsed .logoArea {
+  justify-content: center;
+  padding: 0.5rem 0.25rem;
+}
+
+.asideCollapsed .logoLink img {
+  width: 3.25rem;
+  height: auto;
+}
+
+/* ── Close button (mobile drawer only) ─────────────────────────────── */
+.closeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  transition: background-color 0.15s, color 0.15s;
+}
+.closeBtn:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+@media (min-width: 768px) {
+  .closeBtn { display: none; }
+}
+
+.closeIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.logoLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  opacity: 1;
+  transition: opacity 0.15s;
+}
+.logoLink:hover { opacity: 0.75; }
+
+.wordmark {
+  font-family: var(--font-brand);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--foreground);
+}
+
+/* ── Nav ───────────────────────────────────────────────────────────── */
+.nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 1rem;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  padding: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+  color: var(--muted-foreground);
+}
+
+.asideCollapsed .navLink {
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.asideCollapsed .helpLink {
+  justify-content: center;
+  padding: 0.75rem;
+}
+.navLink:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+.navLink:hover .navIcon { color: var(--foreground); }
+
+/* Marks a nav item whose contents need a higher plan. */
+.navLock {
+  display: inline-flex;
+  margin-left: auto;
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+.navLinkActive {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.navLinkActive .navIcon { color: var(--primary-foreground); }
+
+.navIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+.navLinkActive .navIcon { color: var(--primary-foreground); }
+
+/* ── Help & Support ────────────────────────────────────────────────── */
+.helpArea {
+  padding: 0 1rem 0.75rem;
+}
+
+.helpLink {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+  color: var(--muted-foreground);
+}
+.helpLink:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+.helpLink:hover .navIcon { color: var(--foreground); }
+
+/* ── Plan card ─────────────────────────────────────────────────────── */
+.planCard {
+  padding: 0 1rem 1.5rem;
+}
+
+.planInner {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: hsl(210, 40%, 98%);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.planBadge {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.badge_free     { background: var(--secondary);              color: var(--secondary-foreground); }
+.badge_pro      { background: hsl(222, 47%, 11%, 0.08);      color: var(--primary); }
+
+.planDesc {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+.planLink {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.15s;
+}
+.planLink:hover { color: var(--muted-foreground); }
+
+/* ── Collapse toggle (own row, styled like a nav link) ────────────── */
+.toggleArea {
+  padding: 0.75rem 1rem 0;
+}
+
+.asideCollapsed .toggleArea {
+  padding: 0.75rem 0.75rem 0;
+}
+
+.toggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  border-radius: var(--radius);
+  padding: 0.625rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted-foreground);
+  transition: background-color 0.15s, color 0.15s;
+}
+.toggleBtn:hover {
+  background-color: var(--muted);
+  color: var(--foreground);
+}
+.toggleBtn:hover .navIcon { color: var(--foreground); }
+
+.asideCollapsed .toggleBtn {
+  justify-content: center;
+  padding: 0.625rem;
+}

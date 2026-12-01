@@ -1,0 +1,116 @@
+/* `100dvh`, not `100vh`. This box clips (`overflow: hidden`), so whenever the
+   height it resolves to is smaller than the window, the sidebar and the
+   content pane both stop short and a band of bare page shows below them.
+   `vh` is fixed to the largest viewport and ignores a retracting mobile
+   toolbar; `dvh` tracks the viewport that is actually on screen. */
+/* Pinned to the viewport, not laid out in the document flow.
+ *
+ * The dashboard is a fixed-frame app: the sidebar and header never move and
+ * `.main` does all the scrolling. As a normal block it was still a child of a
+ * document that anything could make taller (an injected node from a browser
+ * extension, a stray tall element, a portal that lands at the end of body),
+ * and when that happened the window gained a scrollbar of its own. Scrolling
+ * it dragged the whole frame up, sidebar included, and left a band of bare
+ * page under it that only came back at the very top. Fixed positioning takes
+ * the frame out of that entirely: whatever the document height turns out to
+ * be, the shell stays welded to the viewport.
+ */
+.shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  overflow: hidden;
+  background-color: var(--background);
+}
+
+.right {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1rem;
+}
+
+@media (min-width: 768px) {
+  .main { padding: 2rem 1.5rem; }
+}
+
+@media print {
+  /* Back into the flow, or only the first page prints. */
+  .shell  { position: static; display: block; height: auto; overflow: visible; }
+  .right  { display: block; overflow: visible; }
+  .main   { overflow: visible; padding: 0; }
+}
+
+/* ── Focused mode ─────────────────────────────────────────────────────── */
+/* Onboarding. No sidebar, no nav, no upgrade card: one decision per screen.
+   See FOCUSED_ROUTES in DashboardShell.tsx. */
+
+.focusedShell {
+  display: flex;
+  flex-direction: column;
+  /* Dynamic, so the mobile toolbar does not push the footer of the flow below
+     the fold. This one is a floor, not a clip: onboarding scrolls the page. */
+  min-height: 100dvh;
+  background-color: var(--background);
+}
+
+.focusedBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  flex-shrink: 0;
+}
+
+/* The shared logo asset is authored at 70x56, which is sized for the sidebar
+   and makes this bar taller than the content it introduces. Constrained by
+   height with width auto so the aspect ratio is preserved. */
+.focusedBar img {
+  height: 2.25rem;
+  width: auto;
+}
+
+.focusedWordmark {
+  font-family: var(--font-brand);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  color: var(--foreground);
+}
+
+.focusedMain {
+  flex: 1;
+  width: 100%;
+  /* Capped and centred. Removing the sidebar gave the content the whole
+     viewport, so the generation state and the draft editor stretched to the
+     full window width with nothing beside them: a single column of steps
+     running edge to edge on a wide screen, with lines far longer than the
+     normal dashboard ever produces. This is roughly the width the content had
+     inside the sidebar layout, so the editor reads the same in both places. */
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 4rem;
+}
+
+@media (min-width: 768px) {
+  .focusedMain { padding: 2rem 1.5rem 5rem; }
+}
+
+@media (max-width: 640px) {
+  /* The wordmark bar is pure branding, so it gives up its height first on the
+     screen with the least of it to spare. */
+  .focusedBar {
+    padding: 0.75rem 1rem;
+  }
+
+  .focusedBar img {
+    height: 1.75rem;
+  }
+}

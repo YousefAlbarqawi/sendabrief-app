@@ -1,0 +1,667 @@
+/* ── Page ── */
+.page {
+  max-width: 42rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+/* ── Section layout ── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sectionHeader {
+  padding-bottom: 0.125rem;
+}
+
+.sectionTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+.sectionDesc {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+  line-height: 1.55;
+}
+
+/* ── Card ── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Danger card variant ── */
+.dangerCard {
+  border-color: hsl(0, 84%, 85%);
+  background: hsl(0, 84%, 99%);
+}
+
+.dangerTitle {
+  color: var(--destructive);
+}
+
+.dangerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.dangerHeading {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--destructive);
+}
+
+.dangerBody {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+/* ── Field ── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.groupTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.charCount {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.charCountWarn {
+  color: hsl(38, 92%, 40%);
+}
+
+/* ── Input wrapper ── */
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Input ── */
+.input {
+  height: 2.375rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px hsl(222 84% 5% / 0.07);
+}
+
+.input[readonly],
+.input:disabled {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: default;
+}
+
+/* password inputs need room for eye button */
+input[type="password"].input,
+input[type="text"].input {
+  padding-right: 2.5rem;
+}
+
+.inputError {
+  border-color: var(--destructive) !important;
+  box-shadow: 0 0 0 3px hsl(0 84% 60% / 0.08) !important;
+}
+
+.inputValid {
+  border-color: hsl(142, 71%, 45%) !important;
+  box-shadow: 0 0 0 3px hsl(142 71% 45% / 0.08) !important;
+}
+
+.inputDanger {
+  border-color: hsl(0, 84%, 80%);
+}
+
+.inputDanger:focus {
+  border-color: var(--destructive);
+  box-shadow: 0 0 0 3px hsl(0 84% 60% / 0.08);
+}
+
+/* ── Eye toggle button ── */
+.eyeBtn {
+  position: absolute;
+  right: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--muted-foreground);
+  border-radius: calc(var(--radius) - 4px);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.eyeBtn:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* ── Match tick ── */
+.matchTick {
+  position: absolute;
+  right: 2.5rem;
+  display: flex;
+  align-items: center;
+  color: hsl(142, 71%, 40%);
+  pointer-events: none;
+}
+
+/* ── Password strength ── */
+.strengthRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.25rem;
+}
+
+.strengthBar {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+}
+
+.strengthSeg {
+  flex: 1;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--border);
+  transition: background 0.2s ease;
+}
+
+.strengthWeak   .strengthSeg,
+.strengthSeg.strengthWeak   { background: hsl(0,  84%, 60%); }
+.strengthFair   .strengthSeg,
+.strengthSeg.strengthFair   { background: hsl(38, 92%, 50%); }
+.strengthGood   .strengthSeg,
+.strengthSeg.strengthGood   { background: hsl(60, 80%, 42%); }
+.strengthStrong .strengthSeg,
+.strengthSeg.strengthStrong { background: hsl(142,71%, 40%); }
+
+.strengthLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+.strengthWeak   { color: hsl(0,  84%, 55%); }
+.strengthFair   { color: hsl(38, 92%, 42%); }
+.strengthGood   { color: hsl(60, 80%, 35%); }
+.strengthStrong { color: hsl(142,71%, 35%); }
+
+/* ── Inline field error ── */
+.fieldError {
+  font-size: 0.75rem;
+  color: var(--destructive);
+  line-height: 1.4;
+}
+
+/* ── Hint ── */
+.hint {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.125rem 0;
+}
+
+/* ── Actions row ── */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 0.25rem;
+  gap: 0.75rem;
+}
+
+/* ── Primary save button ── */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.25rem;
+  padding: 0 1.25rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnPrimary:hover:not(:disabled) { opacity: 0.88; }
+
+.btnPrimary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btnSaved {
+  background: hsl(142, 71%, 40%);
+  color: hsl(0, 0%, 100%);
+  opacity: 1 !important;
+}
+
+.btnError {
+  background: var(--destructive);
+  color: hsl(0, 0%, 100%);
+  opacity: 1 !important;
+}
+
+/* ── Upgrade block (plan gate) ── */
+.upgradeBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.upgradeLock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.upgradeTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.25rem;
+}
+
+.upgradeBody {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+
+.upgradeBtn {
+  display: inline-flex;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 1.25rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+  align-self: flex-start;
+}
+
+.upgradeBtn:hover { opacity: 0.88; }
+
+/* ── Logo upload ── */
+.logoPreviewWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--muted);
+}
+
+.logoPreview {
+  height: 2.5rem;
+  max-width: 8rem;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.logoRemoveBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  color: var(--destructive);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: calc(var(--radius) - 4px);
+  transition: background 0.15s ease;
+}
+
+.logoRemoveBtn:hover {
+  background: hsl(0, 84%, 97%);
+}
+
+.logoUploadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  align-self: flex-start;
+}
+
+.logoUploadBtn:hover {
+  background: var(--muted);
+  border-color: var(--ring);
+}
+
+.logoReplaceBtn {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  align-self: flex-start;
+  padding: 0;
+  background: none;
+  border: none;
+  transition: color 0.15s ease;
+}
+
+.logoReplaceBtn:hover {
+  color: var(--foreground);
+}
+
+/* ── Colour row ── */
+.colorRow {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+/* Wrapping label makes the whole swatch area clickable */
+.colorPickerLabel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.375rem;
+  height: 2.375rem;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.colorPickerLabel:hover {
+  border-color: var(--ring);
+}
+
+.colorPickerLabel:focus-within {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px hsl(222 84% 5% / 0.07);
+}
+
+/* The native color input - hidden chrome, full-size so click anywhere on label hits it */
+.colorPickerInput {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  background: none;
+  /* Remove default appearance so our label styling shows instead */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Chrome / Safari: remove the white border inside the swatch */
+.colorPickerInput::-webkit-color-swatch-wrapper {
+  padding: 0;
+  border: none;
+}
+.colorPickerInput::-webkit-color-swatch {
+  border: none;
+  border-radius: 0;
+}
+
+/* Firefox */
+.colorPickerInput::-moz-color-swatch {
+  border: none;
+  border-radius: 0;
+}
+
+/* ── Drag-and-drop zone ── */
+.dropZone {
+  border: 1.5px dashed var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  min-height: 5rem;
+  background: var(--muted);
+  outline: none;
+}
+
+.dropZone:hover,
+.dropZone:focus-visible {
+  border-color: var(--ring);
+  background: hsl(222 84% 5% / 0.03);
+}
+
+.dropZoneActive {
+  border-color: var(--ring);
+  background: hsl(222 47% 11% / 0.05);
+  border-style: solid;
+}
+
+.dropZoneHasLogo {
+  background: var(--background);
+  padding: 0.75rem 1.25rem;
+}
+
+.dropZonePreview {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+}
+
+.dropZoneReplaceHint {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.dropZoneEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+}
+
+.dropZoneLabel {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+/* ── Color presets ── */
+.colorPresets {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-top: 0.375rem;
+}
+
+.colorPreset {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.colorPreset:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 3px var(--border);
+}
+
+.colorPresetActive {
+  border-color: var(--foreground) !important;
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--foreground);
+  transform: scale(1.1);
+}
+
+/* ── Unsaved changes badge ── */
+.unsavedBadge {
+  font-size: 0.75rem;
+  color: hsl(38, 92%, 40%);
+  background: hsl(38, 92%, 95%);
+  border: 1px solid hsl(38, 92%, 75%);
+  border-radius: 9999px;
+  padding: 0.25rem 0.625rem;
+  margin-right: auto;
+  font-weight: 500;
+}
+
+/* ── Branding footer preview ── */
+.footerPreview {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.footerPreviewLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.footerPreviewBox {
+  border-top: 2px solid #1a2744;
+  padding: 0.625rem 0.75rem;
+  background: var(--muted);
+  border-radius: 0 0 calc(var(--radius) - 2px) calc(var(--radius) - 2px);
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease;
+}
+
+.footerPreviewContent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footerPreviewLogo {
+  height: 1.25rem;
+  max-width: 5rem;
+  object-fit: contain;
+}
+
+.footerPreviewName {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.footerPreviewEmpty {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+/* ── Danger button ── */
+.btnDanger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.25rem;
+  padding: 0 1.25rem;
+  background: var(--destructive);
+  color: hsl(0, 0%, 100%);
+  border-radius: calc(var(--radius) - 2px);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.btnDanger:hover:not(:disabled) { opacity: 0.88; }
+
+.btnDanger:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

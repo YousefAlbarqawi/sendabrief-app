@@ -1,0 +1,56 @@
+/* "More below" hint for the creation picker. Small, fixed to the bottom of
+   the viewport, and gone the moment it has done its job. */
+
+.hint {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  /* Above page content, below any modal or dialog layer. */
+  z-index: 20;
+  /* Nothing here is clickable: it points at content the person reaches by
+     scrolling, and a scroll gesture over it must go to the page, not stop on
+     a decorative pill. */
+  pointer-events: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.4375rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  /* Fades in rather than appearing mid-render, which otherwise reads as a
+     layout glitch on first paint. */
+  animation: fadeIn 0.2s ease both;
+}
+
+.chevron {
+  animation: nudge 1.6s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Small and slow. The motion is the part that says "there is more", so it has
+   to be noticeable in peripheral vision without pulling attention off the
+   cards, which are the actual decision. */
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill { animation: none; }
+  .chevron { animation: none; }
+}

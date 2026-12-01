@@ -1,0 +1,1008 @@
+/* ── Page wrapper ─────────────────────────────────────────────────────── */
+.page {
+  width: 100%;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.pageTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--foreground);
+}
+
+.pageSubtitle {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  margin-top: 0.25rem;
+}
+
+/* ── Search ───────────────────────────────────────────────────────────── */
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.875rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  margin-bottom: 1.5rem;
+  transition: border-color 0.15s;
+}
+
+.searchBar:focus-within {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.searchIcon {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+.searchInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--muted-foreground);
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.125rem;
+  border-radius: 0.25rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.clearBtn:hover {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* ── Filters row ──────────────────────────────────────────────────────── */
+.filterRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filterLabel {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-right: 0.25rem;
+}
+
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.filterChip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filterChipActive {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Type-filter chip row: desktop/tablet only, replaced by a compact
+   dropdown (.filterSelectMobile) on mobile. The Tags chip row below it
+   uses .filterRow without this modifier, so it stays visible everywhere. */
+.filterRowDesktop {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .filterRowDesktop {
+    display: flex;
+  }
+}
+
+/* ── Toolbar (search + sort row) ──────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.toolbar .searchBar {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+/* On mobile: search takes full width on its own row */
+@media (max-width: 639px) {
+  .toolbar .searchBar {
+    flex: 1 1 100%;
+    order: -1;
+  }
+}
+
+.sortSelect,
+.filterSelect {
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+  padding-right: 2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .sortSelect,
+  .filterSelect {
+    flex: 1;
+  }
+}
+
+.sortSelect:focus,
+.filterSelect:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px hsl(222, 47%, 11%, 0.08);
+}
+
+/* Mobile-only companion to .filterRowDesktop above */
+.filterSelectMobile {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .filterSelectMobile {
+    display: none;
+  }
+}
+
+/* ── Results meta ─────────────────────────────────────────────────────── */
+.resultsMeta {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-bottom: 1rem;
+}
+
+/* ── Step preview ─────────────────────────────────────────────────────── */
+.cardStepPreview {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.875rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  font-style: italic;
+}
+
+/* ── Submitted-for-review banner ──────────────────────────────────────── */
+.submittedBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--foreground);
+  font-size: 0.875rem;
+}
+
+.submittedBannerDismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: var(--radius);
+}
+
+.submittedBannerDismiss:hover {
+  color: var(--foreground);
+  background: var(--accent);
+}
+
+/* ── Grid ─────────────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+}
+
+/* ── Empty state ──────────────────────────────────────────────────────── */
+.empty {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 3rem 2rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+
+.emptyTitle {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.emptyBody {
+  font-size: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+
+/* ── SOP Card ─────────────────────────────────────────────────────────── */
+.card {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  padding: 1.125rem 1.375rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: hsl(222, 47%, 60%);
+  box-shadow: 0 2px 8px hsl(222, 47%, 11%, 0.06);
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cardTitle {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.4;
+}
+
+.cardBadges {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  flex-shrink: 0;
+}
+
+/* Mobile-only variants: badges move out from beside the title to their own
+   row below it, so the title isn't fighting the type/freshness badges for
+   width on a narrow card. Desktop/tablet (>=640px) keeps the original
+   single-row layout untouched. */
+.cardTopMobile {
+  display: flex;
+}
+
+.cardTopDesktop {
+  display: none;
+}
+
+.cardBadgesMobile {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 0.625rem;
+}
+
+@media (min-width: 640px) {
+  .cardTopMobile {
+    display: none;
+  }
+
+  .cardTopDesktop {
+    display: flex;
+  }
+
+  .cardBadgesMobile {
+    display: none;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.175rem 0.575rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badgeTranscript,
+.badgeAudio,
+.badgeChat,
+.badgeMixed,
+.badgeManual,
+.badgeDocument,
+.badgeScreenRecording,
+.badgeText,
+.badgeMeeting {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.badgeStale {
+  background: hsl(38, 92%, 50%, 0.13);
+  color: hsl(30, 80%, 30%);
+}
+
+.badgeAging {
+  background: hsl(48, 96%, 53%, 0.13);
+  color: hsl(40, 70%, 30%);
+}
+
+.badgeReviewDue {
+  background: hsl(262, 83%, 58%, 0.13);
+  color: hsl(262, 60%, 45%);
+}
+
+.cardDescription {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-bottom: 0.875rem;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  max-width: 42rem;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem 1rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  flex-wrap: wrap;
+}
+
+.cardMetaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* ── Select toggle button (toolbar) ──────────────────────────────────────── */
+
+.selectToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0 0.875rem;
+  height: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.selectToggleBtn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.selectToggleBtnActive {
+  border-color: var(--primary);
+  background: hsl(222, 47%, 11%, 0.06);
+  color: var(--primary);
+}
+
+/* ── Bulk action bar ──────────────────────────────────────────────────────── */
+
+.bulkBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  flex-wrap: wrap;
+}
+
+.bulkSelectAll {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.bulkSelectAll:hover {
+  opacity: 0.8;
+}
+
+.bulkCount {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  margin-right: auto;
+}
+
+.bulkExportBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.bulkExportBtn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.bulkExportBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.bulkError {
+  font-size: 0.8125rem;
+  color: var(--destructive);
+}
+
+.bulkWarn {
+  font-size: 0.75rem;
+  color: hsl(38, 92%, 40%);
+  font-weight: 500;
+}
+
+/* ── Success toast ────────────────────────────────────────────────────────── */
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.bulkSuccess {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid hsl(142, 71%, 45%, 0.3);
+  border-radius: var(--radius);
+  background: hsl(142, 71%, 45%, 0.08);
+  color: hsl(142, 71%, 28%);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  animation: fadeInDown 0.2s ease;
+}
+
+/* ── Selection count badge on Select button ───────────────────────────────── */
+
+.selectionBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ── Spinner animation ────────────────────────────────────────────────────── */
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Card selection state ─────────────────────────────────────────────────── */
+
+.cardCheckbox {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--primary);
+  margin-top: 0.125rem;
+}
+
+.cardSelected {
+  border-color: var(--primary);
+  background: hsl(222, 47%, 11%, 0.04);
+  box-shadow: 0 0 0 2px hsl(222, 47%, 11%, 0.08);
+}
+
+/* ── Gated New SOP button (at plan limit) ────────────────────────────────── */
+
+.limitedNewBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  cursor: default;
+  pointer-events: all;
+}
+
+/* ── Card kebab menu ──────────────────────────────────────────────────────── */
+
+.cardKebabBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.cardKebabBtn:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+/* ── Delete confirmation dialog ───────────────────────────────────────────── */
+
+.deleteOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: hsl(222, 47%, 11%, 0.45);
+  padding: 1rem;
+}
+
+.deleteDialog {
+  width: 100%;
+  max-width: 26rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 12px 32px hsl(222, 47%, 11%, 0.18);
+}
+
+.deleteTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.moveDialogTitleIcon {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.deleteBody {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+.deleteError {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--destructive);
+}
+
+.deleteActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+}
+
+.deleteBtnCancel {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--foreground);
+  cursor: pointer;
+}
+
+.deleteBtnCancel:hover {
+  background: var(--muted);
+}
+
+.deleteBtnConfirm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background: var(--destructive);
+  color: white;
+  cursor: pointer;
+}
+
+.deleteBtnConfirm:hover {
+  opacity: 0.9;
+}
+
+.deleteBtnCancel:disabled,
+.deleteBtnConfirm:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* ── Library layout (folder rail + main) ──────────────────────────────────── */
+
+.libraryLayout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.libraryMain {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Folder rail ──────────────────────────────────────────────────────────── */
+
+.folderRail {
+  flex-shrink: 0;
+  width: 13rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.folderRailRow {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.folderRailItem {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background: none;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  text-align: left;
+  min-width: 0;
+}
+
+.folderRailItem span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folderRailItem:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.folderRailItemActive {
+  background: var(--muted);
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.folderRailCount {
+  margin-left: auto;
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+
+.folderRailActions {
+  display: flex;
+  gap: 0.125rem;
+  flex-shrink: 0;
+}
+
+.folderRailActionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: none;
+  background: none;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+
+.folderRailActionBtn:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.folderRailEditRow {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.125rem 0;
+}
+
+.folderRailEditInput {
+  flex: 1;
+  min-width: 0;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  font-size: 0.8125rem;
+  color: var(--foreground);
+  outline: none;
+}
+
+.folderRailEditInput:focus {
+  border-color: var(--primary);
+}
+
+.folderRailEditBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.75rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.folderRailEditBtn:hover {
+  background: var(--muted);
+}
+
+.folderRailDeleteConfirm {
+  flex: 1;
+  font-size: 0.75rem;
+  color: var(--destructive);
+}
+
+.folderRailNew {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.folderRailNewBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.5rem;
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: var(--radius);
+  width: 100%;
+}
+
+.folderRailNewBtn:hover {
+  background: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .libraryLayout {
+    flex-direction: column;
+  }
+
+  .folderRail {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: static;
+    padding-bottom: 0.375rem;
+  }
+
+  /* On the horizontal strip, items size to their content instead of
+     stretching to fill the row (which caused overlapping text/icons). */
+  .folderRailRow,
+  .folderRailItem,
+  .folderRailNew {
+    flex: 0 0 auto;
+  }
+
+  .folderRailItem {
+    max-width: 11rem;
+  }
+
+  .folderRailItem span:first-child {
+    max-width: 6rem;
+  }
+
+  .folderRailEditRow {
+    width: auto;
+    min-width: 11rem;
+  }
+
+  .folderRailNew {
+    margin-top: 0;
+    padding-top: 0;
+    padding-left: 0.5rem;
+    border-top: none;
+    border-left: 1px solid var(--border);
+  }
+
+  .folderRailNewBtn {
+    width: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ── Card tag chips ───────────────────────────────────────────────────────── */
+
+.cardTagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.625rem;
+}
+
+.cardTagChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: hsl(222, 47%, 11%, 0.06);
+}
+
+/* ── Move to folder dialog ────────────────────────────────────────────────── */
+
+.moveFolderList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  max-height: 16rem;
+  overflow-y: auto;
+}
+
+.moveFolderOption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.moveFolderOption svg {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+
+.moveFolderOption:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--muted);
+}
+
+.moveFolderOption:disabled {
+  opacity: 0.6;
+  cursor: default;
+}

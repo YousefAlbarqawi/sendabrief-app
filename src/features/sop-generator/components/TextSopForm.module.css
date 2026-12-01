@@ -1,0 +1,187 @@
+/* Full width of whatever hosts it, like every other input form: the document
+   uploader, the meeting form, and the manual intake all fill their panel. This
+   was a fixed 34rem column, which made the one input asking for the longest
+   answer the narrowest box on the surface. */
+.intake {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1rem 0 0.5rem;
+}
+
+.intakeIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--foreground);
+  margin-bottom: 0.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.textarea {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-family: inherit;
+  padding: 0.75rem 0.875rem;
+  resize: vertical;
+  min-height: 11rem;
+  line-height: 1.6;
+  transition: border-color 0.15s;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.textarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+.textarea:disabled {
+  opacity: 0.6;
+}
+
+/* ── Inline mic row ───────────────────────────────────────────────────────── */
+
+.micRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.micButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: none;
+  background: var(--muted);
+  color: var(--foreground);
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.micButton:hover:not(:disabled) {
+  background: var(--border);
+}
+
+.micButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.micButtonRecording {
+  background: var(--destructive);
+  color: var(--primary-foreground);
+  animation: pulse 1.6s ease-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--destructive) 45%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--destructive) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--destructive) 0%, transparent);
+  }
+}
+
+.micStatus {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.errorText {
+  font-size: 0.8125rem;
+  color: var(--destructive);
+  background: var(--destructive-subtle);
+  border: 1px solid var(--destructive);
+  border-radius: var(--radius);
+  padding: 0.625rem 0.875rem;
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.charCount {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.generatingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.spinner {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  border: 2.5px solid var(--border);
+  border-top-color: var(--primary);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.generatingMsg {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+
+@media (max-width: 639px) {
+  .intake {
+    padding: 0.75rem 0 0.5rem;
+  }
+
+  .micButton {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .footerRow {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}

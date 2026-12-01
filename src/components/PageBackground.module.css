@@ -1,0 +1,56 @@
+/* ── Root ──────────────────────────────────────────────────────────── */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+
+  /* Line grid - H + V lines every 48 px */
+  background-image:
+    linear-gradient(hsl(222, 47%, 50%, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(222, 47%, 50%, 0.13) 1px, transparent 1px);
+  background-size: 48px 48px;
+
+  /*
+   * Radial mask: grid is fully visible in the centre-top and fades toward
+   * the bottom and far edges so it never feels overwhelming.
+   */
+  -webkit-mask-image: radial-gradient(
+    ellipse 100% 85% at 50% 20%,
+    black 30%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 100% 85% at 50% 20%,
+    black 30%,
+    transparent 100%
+  );
+
+  animation: bgFadeIn 1.2s ease both;
+}
+
+/* Dot at every intersection */
+.root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    hsl(222, 47%, 45%, 0.22) 1px,
+    transparent 1px
+  );
+  background-size: 48px 48px;
+  -webkit-mask-image: inherit;
+  mask-image: inherit;
+}
+
+@keyframes bgFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Reduce motion ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .root { animation: none; }
+}

@@ -1,0 +1,240 @@
+/* Alternatives hub. Shares the visual language of the /compare pages: same
+   hero scale, same card treatment, same table borders. */
+
+.hero {
+  text-align: center;
+  padding: 5rem 1.5rem 2.5rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: hsl(222, 47%, 11%, 0.06);
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+  font-family: var(--font-brand);
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.section {
+  padding: 2.5rem 1.5rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.sectionTitle {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+  text-align: center;
+  font-family: var(--font-brand);
+}
+
+.sectionIntro {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+/* ── Price table ─────────────────────────────────────────────────────── */
+
+.priceTable {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  overflow: hidden;
+  background: var(--card);
+}
+
+.priceRow {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  border-bottom: 1px solid var(--border);
+}
+
+.priceRow:last-child {
+  border-bottom: none;
+}
+
+.priceHeadRow {
+  background: hsl(222, 47%, 11%, 0.04);
+  font-weight: 700;
+}
+
+.priceRowUs {
+  background: hsl(222, 47%, 11%, 0.02);
+  font-weight: 700;
+}
+
+.priceCell {
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  color: var(--foreground);
+  border-right: 1px solid var(--border);
+}
+
+.priceCell:last-child {
+  border-right: none;
+}
+
+.priceCell a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.priceCell a:hover {
+  text-decoration: underline;
+}
+
+.tableNote {
+  margin-top: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
+/* ── Comparison cards ────────────────────────────────────────────────── */
+
+.cardGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.5rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--primary);
+}
+
+.cardTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--foreground);
+  font-family: var(--font-brand);
+}
+
+.cardText {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+/* ── When not to choose us ───────────────────────────────────────────── */
+
+.notForGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+}
+
+.notForCard {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.5rem;
+}
+
+.notForTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.notForText {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+  margin-bottom: 0.875rem;
+}
+
+.notForLink {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.notForLink:hover {
+  text-decoration: underline;
+}
+
+/* ── FAQ ─────────────────────────────────────────────────────────────── */
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faqItem {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.25rem 1.375rem;
+}
+
+.faqQ {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.375rem;
+}
+
+.faqA {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+@media (max-width: 640px) {
+  .priceRow {
+    grid-template-columns: 1fr 1fr;
+  }
+  .priceCell:first-child {
+    grid-column: 1 / -1;
+    background: hsl(222, 47%, 11%, 0.04);
+    font-weight: 700;
+    color: var(--foreground);
+  }
+}

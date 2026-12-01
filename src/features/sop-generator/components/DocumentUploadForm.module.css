@@ -1,0 +1,511 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Drop zone ────────────────────────────────────────────────────────────── */
+
+.dropZone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 14rem;
+  padding: 2.5rem 1.5rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  cursor: pointer;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.dropZone:hover,
+.dropZone:focus-visible {
+  border-color: var(--muted-foreground);
+  background: var(--muted);
+}
+
+.dropZoneDragging {
+  border-color: var(--primary);
+  background: var(--muted);
+}
+
+.dropZoneIcon {
+  color: var(--muted-foreground);
+  margin-bottom: 0.5rem;
+  opacity: 0.6;
+}
+
+.dropZoneTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.dropZoneSub {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  max-width: 24rem;
+}
+
+.dropZoneFormats {
+  display: inline-block;
+  margin-top: 0.875rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-radius: 999px;
+  padding: 0.3125rem 0.875rem;
+}
+
+/* ── Queue / file cards ───────────────────────────────────────────────────── */
+
+.queueList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.fileCard {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.fileIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.fileDetails {
+  flex: 1;
+  min-width: 0;
+}
+
+.fileName {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileMeta {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  margin-top: 0.125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fileMetaError {
+  font-size: 0.75rem;
+  color: var(--destructive);
+  margin-top: 0.125rem;
+}
+
+.fileRemove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--radius);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.fileRemove:hover {
+  color: var(--destructive);
+  background: var(--destructive-subtle);
+}
+
+.addMoreBtn {
+  align-self: flex-start;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem 0;
+}
+
+.addMoreBtn:hover {
+  text-decoration: underline;
+}
+
+/* ── Processing state ─────────────────────────────────────────────────────── */
+
+.processingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 14rem;
+  padding: 2.5rem 1.5rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--muted);
+  text-align: center;
+}
+
+.spinner {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.processingMsg {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.processingNote {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+/* ── Batch tabs (one per uploaded file) ──────────────────────────────────── */
+
+.tabStrip {
+  display: flex;
+  gap: 0.375rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  max-width: 16rem;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.tab:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.tabActive {
+  border-color: var(--primary);
+  background: var(--card);
+  color: var(--foreground);
+}
+
+.tabName {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tabStatus {
+  flex-shrink: 0;
+  font-size: 0.6875rem;
+  color: var(--muted-foreground);
+  background: var(--muted);
+  border-radius: 999px;
+  padding: 0.125rem 0.4375rem;
+}
+
+.tabDot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+}
+
+.tabDotQueued {
+  background: var(--border);
+}
+
+.tabDotLive {
+  background: var(--primary);
+  animation: tabPulse 1.4s ease-in-out infinite;
+}
+
+.tabDotDone {
+  background: hsl(142, 71%, 40%);
+}
+
+.tabDotError {
+  background: var(--destructive);
+}
+
+@keyframes tabPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabDotLive {
+    animation: none;
+  }
+}
+
+.tabPanelDone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.tabPanelError {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+/* ── Error banner ─────────────────────────────────────────────────────────── */
+
+.errorBanner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--destructive-subtle);
+  color: var(--destructive);
+  font-size: 0.875rem;
+  border: 1px solid hsl(0, 84%, 60%, 0.25);
+  line-height: 1.5;
+}
+
+.errorDismiss {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  color: var(--destructive);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+  padding: 0.125rem;
+}
+
+.errorDismiss:hover {
+  opacity: 1;
+}
+
+/* ── Limit notice ─────────────────────────────────────────────────────────── */
+
+.limitNotice {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  border: 1px solid var(--border);
+}
+
+/* ── Extract-images toggle ────────────────────────────────────────────────── */
+
+.extractImagesToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  margin-top: 0.25rem;
+}
+
+/* ── Footer row ───────────────────────────────────────────────────────────── */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.privacyNote {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* ── Results (batch review) ──────────────────────────────────────────────── */
+
+.resultsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.resultsHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.resultsTitle {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.resultsSubtitle {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+
+.resultsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.resultCard {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.resultsFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.restartBtn {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.15s;
+}
+
+.restartBtn:hover {
+  color: var(--foreground);
+}
+
+.retryBtn {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.375rem 0.625rem;
+  flex-shrink: 0;
+}
+
+.retryBtn:hover {
+  text-decoration: underline;
+}
+
+/* ── Hidden input ─────────────────────────────────────────────────────────── */
+
+.hiddenInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+
+@media (max-width: 639px) {
+  .dropZone,
+  .processingState {
+    padding: 1.75rem 1rem;
+    min-height: 11rem;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .footer .privacyNote {
+    order: 2;
+  }
+
+  .fileRemove,
+  .errorDismiss {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

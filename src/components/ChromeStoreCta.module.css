@@ -1,0 +1,59 @@
+/* Install CTA for the Chrome Web Store listing. Borrows the card treatment of
+   the marketing surface (var(--card) on a 1px border, 1.25x radius) so it sits
+   inside a solutions or docs page without reading as a foreign banner. */
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.25rem 1.375rem;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: hsl(222, 47%, 11%, 0.06);
+  color: var(--primary);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  font-family: var(--font-brand);
+  margin-bottom: 0.25rem;
+}
+
+.note {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.button {
+  flex-shrink: 0;
+}
+
+@media (max-width: 40rem) {
+  .card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

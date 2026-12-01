@@ -1,0 +1,10 @@
+# Marketing build assets: brand source files, product film, submission tracking.
+# Nothing here is needed at runtime, and the Remotion project imports packages
+# that are only installed in its own workspace, so type-checking it during a
+# Vercel build fails. public/brand/ is deliberately not listed: those files are
+# served.
+marketing-assets/
+
+# Local SEO working data
+competitor-profiles/
+graphify-out/

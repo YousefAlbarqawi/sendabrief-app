@@ -1,0 +1,206 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 3rem;
+  padding: 2.5rem 0 2.75rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1.75rem 0 2.25rem;
+  }
+}
+
+.heroContent {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.5625rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  margin-bottom: 1rem;
+}
+
+.heroTitle {
+  font-size: 1.875rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  line-height: 1.15;
+  margin-bottom: 0.875rem;
+}
+
+.heroBody {
+  font-size: 0.9375rem;
+  color: var(--muted-foreground);
+  line-height: 1.65;
+}
+
+/* ── Mock editor preview ──────────────────────────────────────────────────── */
+
+.mockEditor {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  overflow: hidden;
+  width: 100%;
+  background: var(--card);
+  box-shadow: 0 12px 32px -16px color-mix(in srgb, var(--foreground) 18%, transparent);
+}
+
+.mockToolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.mockToolBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 0.25rem;
+  color: var(--muted-foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+}
+
+.mockToolDivider {
+  width: 1px;
+  height: 1.125rem;
+  background: var(--border);
+  margin: 0 0.25rem;
+}
+
+.mockBody {
+  padding: 1rem 1.125rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mockLine {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.mockCallout {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius);
+  background: hsl(142, 60%, 94%);
+  border: 1px solid hsl(142, 45%, 78%);
+  color: hsl(142, 45%, 22%);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.mockCallout svg {
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+/* ── How it works accordion ──────────────────────────────────────────────── */
+
+.howItWorks {
+  margin-bottom: 2.5rem;
+}
+
+.sectionLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+  margin-bottom: 1rem;
+}
+
+.accordionList {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.accordionItem {
+  background: var(--card);
+  transition: background 0.15s;
+}
+
+.accordionItem:hover {
+  background: var(--muted);
+}
+
+.accordionItem:not(:last-child) {
+  border-bottom: 1px solid var(--border);
+}
+
+.accordionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.125rem;
+}
+
+.stepNumber {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+  width: 1.125rem;
+}
+
+.accordionIconBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 999px;
+  background: hsl(24, 88%, 55%, 0.12);
+  color: hsl(24, 88%, 34%);
+  flex-shrink: 0;
+}
+
+.accordionTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.accordionDesc {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+  padding: 0 1.125rem 0.875rem 3.75rem;
+  line-height: 1.5;
+}
+
+.formSectionLabel {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted-foreground);
+  margin-bottom: 0.875rem;
+}

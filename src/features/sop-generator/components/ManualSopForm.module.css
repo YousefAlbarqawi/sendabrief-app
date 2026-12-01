@@ -1,0 +1,132 @@
+/* Full card width on purpose: the inputs are the content of the panel they
+   sit in, so a narrower column read as a misaligned block inside the card. */
+.intake {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1rem 0 0.5rem;
+}
+
+.progress {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+}
+
+/* Applied only to fields added by a Continue click, never on first paint, so
+   the form does not animate itself in when the tab is opened. */
+.revealed {
+  animation: revealField 0.24s ease-out;
+}
+
+@keyframes revealField {
+  from {
+    opacity: 0;
+    transform: translateY(-0.375rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .revealed {
+    animation: none;
+  }
+}
+
+.label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.required {
+  color: var(--destructive);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-family: inherit;
+  padding: 0.5625rem 0.75rem;
+  transition: border-color 0.15s;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 3rem;
+  line-height: 1.5;
+}
+
+.select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6875rem center;
+  background-size: 0.9375rem;
+  padding-right: 2.25rem;
+  cursor: pointer;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--muted-foreground);
+}
+
+.inputError {
+  border-color: var(--destructive);
+}
+
+.errorText {
+  font-size: 0.75rem;
+  color: var(--destructive);
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+/* Matches the /try "Generate my SOP free" button: full width of the panel,
+   so the primary action lines up with the inputs above it. */
+.startBtn {
+  width: 100%;
+  margin-top: 0.25rem;
+  font-weight: 600;
+}
+
+/* ── Mobile ───────────────────────────────────────────────────────────────── */
+
+@media (max-width: 639px) {
+  .intake {
+    padding: 0.75rem 0 0.5rem;
+  }
+}

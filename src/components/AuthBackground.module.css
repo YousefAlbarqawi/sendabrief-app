@@ -1,0 +1,180 @@
+/* ── Grid layer ────────────────────────────────────────────────────── */
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+
+  /* Same line grid as public pages */
+  background-image:
+    linear-gradient(hsl(222, 47%, 50%, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(222, 47%, 50%, 0.13) 1px, transparent 1px);
+  background-size: 48px 48px;
+
+  /* Full radial mask - fades from centre outward */
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 90% at 50% 50%,
+    black 30%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 90% at 50% 50%,
+    black 30%,
+    transparent 100%
+  );
+
+  animation: fadeIn 1s ease both;
+}
+
+/* Intersection dots */
+.root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    circle,
+    hsl(222, 47%, 45%, 0.22) 1px,
+    transparent 1px
+  );
+  background-size: 48px 48px;
+  -webkit-mask-image: inherit;
+  mask-image: inherit;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Floating cards wrapper ────────────────────────────────────────── */
+.cards {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* ── Base card ─────────────────────────────────────────────────────── */
+.card {
+  position: absolute;
+  background: hsl(0, 0%, 100%, 0.7);
+  border: 1px solid hsl(222, 40%, 85%, 0.8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  backdrop-filter: blur(2px);
+  box-shadow:
+    0 2px 8px hsl(222, 84%, 5%, 0.06),
+    0 0 0 1px hsl(222, 40%, 90%, 0.4);
+  /* Each card fades in then floats */
+  opacity: 0;
+  animation: floatIn 0.8s ease forwards, float 7s ease-in-out infinite;
+}
+
+/* ── Skeleton lines inside cards ───────────────────────────────────── */
+.line {
+  height: 6px;
+  border-radius: 99px;
+  background: hsl(222, 40%, 88%);
+}
+.lineShort  { width: 55%; }
+.lineMid    { width: 75%; }
+.lineLong   { width: 90%; }
+.lineFull   { width: 100%; }
+
+/* Accent "step" dot + line row */
+.step {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.stepDot {
+  width: 14px;
+  height: 14px;
+  min-width: 14px;
+  border-radius: 99px;
+  background: hsl(222, 47%, 20%, 0.18);
+}
+.stepLine {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: hsl(222, 40%, 88%);
+}
+
+/* Label chip */
+.chip {
+  display: inline-block;
+  height: 14px;
+  border-radius: 99px;
+  background: hsl(222, 47%, 11%, 0.1);
+}
+
+/* ── Card positions ─────────────────────────────────────────────────── */
+
+/* Top-left - wide trigger card */
+.cardA {
+  width: 200px;
+  top: 8%;
+  left: 6%;
+  rotate: -4deg;
+  animation-delay: 0.1s, 0.9s;
+  animation-duration: 0.8s, 9s;
+}
+
+/* Top-right - step list card */
+.cardB {
+  width: 180px;
+  top: 12%;
+  right: 5%;
+  rotate: 3.5deg;
+  animation-delay: 0.25s, 1.1s;
+  animation-duration: 0.8s, 8s;
+}
+
+/* Bottom-left - roles card */
+.cardC {
+  width: 160px;
+  bottom: 14%;
+  left: 7%;
+  rotate: 2deg;
+  animation-delay: 0.4s, 1.3s;
+  animation-duration: 0.8s, 10s;
+}
+
+/* Bottom-right - small summary card */
+.cardD {
+  width: 172px;
+  bottom: 10%;
+  right: 6%;
+  rotate: -3deg;
+  animation-delay: 0.55s, 1.5s;
+  animation-duration: 0.8s, 7.5s;
+}
+
+/* Hide on small screens where cards would overlap the form */
+@media (max-width: 860px) {
+  .cards { display: none; }
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────────── */
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px)   rotate(0deg); }
+  40%       { transform: translateY(-9px)  rotate(0.4deg); }
+  70%       { transform: translateY(5px)   rotate(-0.3deg); }
+}
+
+/* ── Reduce motion ─────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: floatIn 0.8s ease forwards; }
+  .root { animation: none; }
+}

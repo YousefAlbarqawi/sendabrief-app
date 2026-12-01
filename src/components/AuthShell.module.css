@@ -1,0 +1,71 @@
+.shell {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  padding: 1rem;
+  background-color: var(--background);
+}
+
+.brand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  opacity: 1;
+  transition: opacity 0.15s;
+  text-decoration: none;
+}
+.brand:hover { opacity: 0.8; }
+
+.brandName {
+  font-family: var(--font-brand);
+  font-weight: 700;
+  font-size: 1.625rem;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 24rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* Widened for the confirm-your-email state, which has to display a real email
+   address. At 24rem a normal address wraps mid-string across two lines, and
+   the address is the one thing on that screen the reader has to proofread.
+   Keyed off a data attribute rather than a class because the element setting
+   it lives in a different CSS module. Browsers without :has() keep the
+   narrower card, where the address still gets its own line and reads fine. */
+.card:has([data-auth-wide]) {
+  max-width: 30rem;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.5rem 1.5rem 1rem;
+}
+
+.cardTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.cardDescription {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.cardContent {
+  padding: 0 1.5rem 1.5rem;
+}

@@ -1,0 +1,34 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4375rem 0.875rem;
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  background: var(--background);
+  border: 1px dashed var(--border);
+  border-radius: calc(var(--radius) - 2px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+}
+
+.button:hover {
+  border-color: hsl(222 47% 11% / 0.35);
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.button[aria-haspopup="dialog"]:active {
+  border-style: solid;
+  border-color: hsl(222 47% 11% / 0.35);
+  background: var(--accent);
+  color: var(--foreground);
+}
+
+.lock {
+  display: inline-flex;
+  flex-shrink: 0;
+}

@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Sendabrief: SOP Generator & Screen Recorder",
+  "version": "0.1.2",
+  "description": "Turn any browser workflow into a step-by-step SOP. Click capture with screenshots and optional voice narration. No video, ever.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxUXRsmOOh4tu027fBCK6CZKv04E355RLt+i8H8YKf/GQlFsohNq/kVVZsj6EdfggkpfKe3sngEmHSNFet/2zpY02ovUA5l72kdK/6WdVX93LOQ+UuvEEGqJmUfVuidA270h/+ZkltcmQ/w06VFa1TpP0H4/nBxS4ZFnkD7m2jQiLCWO+bvEkhw7TL4LF4mCwr1Fvtd64dGscihzlF8F/YSPR72tVSWHyNY3mx0/zggrpQtzZHlXiDbEb9w3tpUbC2D2sgfnUI64uZxvmAJniiWxyGuShz8iWiz0sr9D784dQQJWMII60immXlz8P7fGXRCHfIVtDPh0cPhTScO29JwIDAQAB",
+  "permissions": ["activeTab", "tabs", "storage", "scripting", "sidePanel", "unlimitedStorage", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "externally_connectable": {
+    "matches": ["http://localhost:3000/*", "http://localhost/*", "https://sendabrief.com/*"]
+  },
+  "background": {
+    "service_worker": "dist/background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Sendabrief: record a walkthrough",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/mark.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["dist/content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

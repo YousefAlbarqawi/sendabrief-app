@@ -1,0 +1,313 @@
+/* Industries cluster: the hub at /industries and each /industries/[slug] page.
+   Shares the hero scale, card treatment, and border language of /solutions and
+   /templates so the whole marketing surface reads as one system. */
+
+.hero {
+  text-align: center;
+  padding: 5rem 1.5rem 2.5rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: hsl(222, 47%, 11%, 0.06);
+  padding: 0.375rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+  font-family: var(--font-brand);
+}
+
+.subtitle {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+/* Demoted slogan on a detail page. Reads as the line the h1 used to be, so it
+   keeps the brand voice while the h1 above it carries the subject. */
+.subhead {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.intro {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem 2rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.section {
+  padding: 2.5rem 1.5rem;
+  max-width: 64rem;
+  margin: 0 auto;
+}
+
+.sectionNarrow {
+  max-width: 48rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--foreground);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-family: var(--font-brand);
+}
+
+.sectionIntro {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+  max-width: 42rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+/* ── Pain points and common processes ───────────────────────────────── */
+
+.specs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+}
+
+.specItem {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.check {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 0.1875rem;
+}
+
+/* ── Recommended method callout ─────────────────────────────────────── */
+
+.methodPanel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.75rem;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.methodLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.methodTitle {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.75rem;
+  font-family: var(--font-brand);
+}
+
+.methodWhy {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  margin-bottom: 1.25rem;
+}
+
+/* ── Best-for and not-ideal-if, side by side ────────────────────────── */
+
+.twoCol {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.75rem;
+}
+
+.panelTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 1rem;
+}
+
+.panelList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.panelItem {
+  display: flex;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.limitIcon {
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+  margin-top: 0.1875rem;
+}
+
+/* ── FAQ ────────────────────────────────────────────────────────────── */
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faqItem {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.25rem 1.375rem;
+}
+
+.faqQ {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--foreground);
+  margin-bottom: 0.375rem;
+}
+
+.faqA {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+/* ── Hub cards and cross-links ──────────────────────────────────────── */
+
+.cardGrid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1.5rem;
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--primary);
+}
+
+.cardOrder {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.cardTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--foreground);
+  font-family: var(--font-brand);
+}
+
+.cardText {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--muted-foreground);
+}
+
+.related {
+  padding: 2rem 1.5rem 5rem;
+  max-width: 64rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.relatedGrid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  margin-top: 1.5rem;
+}
+
+.relatedLink {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 1.25);
+  padding: 1rem;
+  text-decoration: none;
+  color: var(--foreground);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease;
+}
+
+.relatedLink:hover {
+  border-color: var(--primary);
+}
+
+.convergeNote {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+  text-align: center;
+}
